@@ -1,34 +1,702 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kahloui Bashir</title>
+  <title>Kahlaoui Bashir — Apple Platform Developer &amp; English Educator</title>
+  <meta name="description" content="Personal portfolio of Kahlaoui Bashir — Swift & SwiftUI developer building apps for iOS, iPadOS, and macOS, and English educator based in Algeria.">
+  <meta name="author" content="Kahlaoui Bashir">
+  <meta property="og:title" content="Kahlaoui Bashir — Apple Platform Developer & English Educator">
+  <meta property="og:description" content="Crafting thoughtful apps for iOS, iPadOS, and macOS with Swift, alongside teaching English and sharing knowledge.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://qxs2txvv7w-arch.github.io/KB/">
+  <meta name="theme-color" content="#0b0c10">
+
+  <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+  <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+  <link id="favicon-ico" rel="shortcut icon" href="favicon/favicon.ico">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="Style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Marhey:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    (function () {
+      try {
+        const savedTheme = localStorage.getItem('kb-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        const params = new URLSearchParams(window.location.search);
+        const paramLang = params.get('lang');
+        const savedLang = paramLang === 'ar' || paramLang === 'en' ? paramLang : localStorage.getItem('kb-lang');
+        if (savedLang === 'ar') {
+          document.documentElement.setAttribute('lang', 'ar');
+          document.documentElement.setAttribute('dir', 'rtl');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="content">
-  <a href="https://www.kahlaouibashir.me">
-  <img src="assets/Logo 3.png" alt="Kahlaoui Bashir">
-  </a>
-  <p class="para"><span class="comic-blocks para">Hello, my name is Bashir. I am passionate about coding and especially enjoy working with <span class="Swift-color">Swift</span> and excited</span><span class="comic-blocks para"> to create apps for <span class="bold">iOS, iPadOS </span> and <span class="bold">macOS</span> that I love. Technology has always fascinated me, constantly learning and
-  </span><span class="comic-blocks para">experimenting with new tools and ideas. Alongside my love for coding, I also enjoy <span class="English-color">teaching English</span>, sharing </span><span class="comic-blocks para">knowledge, and helping others grow. Combining my enthusiasm for technology and education, I strive to create</span><span class="comic-blocks para"> meaningful projects and inspire those around me.</span></p>
-  <p class="second-p para">I spend most of my creative time surrounded by the tools I love — <span class="bold">Xcode</span> for building, <span class="bold"> Affinity</span> for design, and <span class="bold">Figma</span> for Prototyping. It's my perfect workflow, always accompanied by a good cup of coffee. Outside of work, I'm a big fan of cats and games, both of which keep me inspired and balanced.</p>
+  <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
+
+  <!-- Ambient Background Mesh -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-grid"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header class="site-header" id="site-header">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="brand" aria-label="Kahlaoui Bashir — Home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="favicon/favicon-32x32.png" alt="" id="brand-icon" width="22" height="22">
+        </span>
+        <span class="brand-name" data-i18n="brandShort">Kahlaoui Bashir</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
+        <li><a href="#work" class="nav-link" data-i18n="navWork">Work</a></li>
+        <li><a href="#toolkit" class="nav-link" data-i18n="navToolkit">Toolkit</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
+      </ul>
+
+      <div class="nav-controls">
+        <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
+          <span class="lang-label">AR</span>
+        </button>
+
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="control-btn icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <a href="#about" class="mobile-link" data-i18n="navAbout">About</a>
+      <a href="#work" class="mobile-link" data-i18n="navWork">Work</a>
+      <a href="#toolkit" class="mobile-link" data-i18n="navToolkit">Toolkit</a>
+      <a href="#contact" class="mobile-link" data-i18n="navContact">Contact</a>
     </div>
-  <footer>
-    <div class="social-links">
-       <a href="https://x.com/BashirTheSecond" target="_blank"><i class="fab fa-twitter"></i> Twitter</a>
-       <a href="https://github.com/qxs2txvv7w-arch" target="_blank"><i class="fab fa-github"></i> Github</a>
-       <a href="https://linkedin.com/in/bashir-kahlaoui-5a2b3a3b0" target="_blank"><i class="fab fa-linkedin"></i> Linkedin</a>
-       <a href="mailto:bachirkahlaoui@icloud.com" target="_blank"><i class="fa-regular fa-at"></i> Email me</a>
+  </header>
+
+  <main id="main">
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="heroBadge">Algeria · iOS, iPadOS &amp; macOS Developer</span>
+          </div>
+
+          <div class="signature-wrap" aria-label="Kahlaoui Bashir">
+            <img src="assets/logo-signature.png" alt="Kahlaoui Bashir signature wordmark" class="signature-img">
+          </div>
+
+          <h1 class="hero-title" data-i18n-html="heroTitle">
+            Crafting thoughtful <span class="text-swift">Swift</span> apps &amp; teaching <span class="text-sky">English</span>.
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            I design and build clean native experiences for iPhone, iPad, and Mac — combining software craft, curiosity for new tools, and a love for helping others learn and grow.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">
+              <span data-i18n="heroCtaWork">Explore Work</span>
+              <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <span data-i18n="heroCtaContact">Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero-socials" aria-label="Social links">
+            <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+              </svg>
+            </a>
+            <a href="https://x.com/BashirTheSecond" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="X / Twitter">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/bashir-kahlaoui-5a2b3a3b0" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+            </a>
+            <a href="mailto:bachirkahlaoui@icloud.com" class="social-icon" aria-label="Email Kahlaoui Bashir">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Studio Window -->
+        <div class="hero-visual reveal" style="--delay: 120ms">
+          <div class="studio-window" role="region" aria-label="Interactive developer showcase">
+            <div class="window-chrome">
+              <div class="window-dots" aria-hidden="true">
+                <span class="dot dot-red"></span>
+                <span class="dot dot-yellow"></span>
+                <span class="dot dot-green"></span>
+              </div>
+
+              <div class="window-tabs" role="tablist" aria-label="Showcase tabs">
+                <button type="button" class="window-tab active" role="tab" aria-selected="true" aria-controls="panel-swift" id="tab-swift">
+                  Profile.swift
+                </button>
+                <button type="button" class="window-tab" role="tab" aria-selected="false" aria-controls="panel-preview" id="tab-preview">
+                  PixelSky
+                </button>
+              </div>
+            </div>
+
+            <div class="window-body">
+              <!-- Tab 1: Swift Code -->
+              <div class="tab-panel active" id="panel-swift" role="tabpanel" aria-labelledby="tab-swift" dir="ltr">
+                <pre class="code-block"><code><span class="tok-kw">import</span> <span class="tok-type">SwiftUI</span>
+
+<span class="tok-kw">struct</span> <span class="tok-type">Developer</span> {
+    <span class="tok-kw">let</span> name      = <span class="tok-str">"Kahlaoui Bashir"</span>
+    <span class="tok-kw">let</span> base      = <span class="tok-str">"Algeria"</span>
+    <span class="tok-kw">let</span> platforms = [<span class="tok-str">"iOS"</span>, <span class="tok-str">"iPadOS"</span>, <span class="tok-str">"macOS"</span>]
+    <span class="tok-kw">let</span> toolkit   = [<span class="tok-str">"Xcode"</span>, <span class="tok-str">"Affinity"</span>, <span class="tok-str">"Figma"</span>]
+    <span class="tok-kw">let</span> passions  = [<span class="tok-str">"Swift"</span>, <span class="tok-str">"Teaching English"</span>]
+    <span class="tok-kw">let</span> fuel      = <span class="tok-str">"Good coffee"</span>
+    <span class="tok-kw">let</span> recharge  = [<span class="tok-str">"Cats"</span>, <span class="tok-str">"Games"</span>]
+}
+
+<span class="tok-com">// Combining technology &amp; education</span>
+<span class="tok-kw">let</span> status = <span class="tok-fn">buildMeaningfulThings</span>()</code></pre>
+                <div class="window-footer-bar">
+                  <span class="mono-pill">Swift 5.9</span>
+                  <span class="mono-pill accent-swift">SwiftUI</span>
+                  <span class="mono-pill">iOS 17+</span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Live PixelSky Mini Preview -->
+              <div class="tab-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
+                <div class="mini-sky-card" id="mini-sky-card" data-sky="sunny">
+                  <div class="mini-sky-top">
+                    <span class="mini-sky-label" id="mini-sky-label">SUNNY DAY</span>
+                    <span class="mini-sky-temp">22°C</span>
+                  </div>
+                  <div class="mini-sky-center">
+                    <img src="assets/pixelsky-icon.png" alt="PixelSky pixel art app icon" class="mini-sky-icon">
+                  </div>
+                  <div class="mini-sky-info">
+                    <strong>PixelSky</strong>
+                    <span data-i18n="heroPreviewSub">16-bit Bayer-dithered SwiftUI Weather</span>
+                  </div>
+                  <div class="mini-sky-switcher" role="group" aria-label="Switch sky preview mood">
+                    <button type="button" class="sky-chip active" data-sky-target="sunny" data-label="SUNNY DAY">Day</button>
+                    <button type="button" class="sky-chip" data-sky-target="golden" data-label="GOLDEN HOUR">Dusk</button>
+                    <button type="button" class="sky-chip" data-sky-target="night" data-label="STARRY NIGHT">Night</button>
+                    <button type="button" class="sky-chip" data-sky-target="rain" data-label="COZY RAIN">Rain</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Bento Grid) -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">01 / <span data-i18n="aboutEyebrow">ABOUT</span></span>
+          <h2 class="section-title" data-i18n="aboutTitle">Where code meets clarity and curiosity.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Main Story -->
+          <article class="bento-card bento-story reveal">
+            <div class="card-kicker">
+              <span class="kicker-dot violet"></span>
+              <span data-i18n="storyKicker">My Story</span>
+            </div>
+            <p class="story-lead" data-i18n-html="storyLead">
+              Hello, I'm Bashir. I'm passionate about coding — especially with <span class="text-swift">Swift</span> — and excited to build apps for <strong>iOS, iPadOS, and macOS</strong> that feel crisp, warm, and genuinely useful.
+            </p>
+            <p class="story-body" data-i18n-html="storyBody">
+              Technology has always fascinated me, keeping me constantly learning and experimenting with new tools and ideas. Alongside programming, I also love <span class="text-sky">teaching English</span> — sharing knowledge, breaking down ideas clearly, and helping others grow. By uniting technology and education, I strive to build meaningful projects that inspire people around me.
+            </p>
+          </article>
+
+          <!-- Apple Platforms Card -->
+          <article class="bento-card bento-swift reveal" style="--delay: 80ms">
+            <div class="card-icon swift-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="12" rx="2"></rect>
+                <path d="M2 20h20"></path>
+              </svg>
+            </div>
+            <h3 class="bento-title" data-i18n="appleCardTitle">Apple Platforms</h3>
+            <p class="bento-desc" data-i18n="appleCardDesc">
+              Focused on native Swift &amp; SwiftUI craft across iOS, iPadOS, and macOS — prioritizing responsive UI, smooth animations, and clean architecture.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Swift</span>
+              <span class="pill">SwiftUI</span>
+              <span class="pill">Canvas</span>
+              <span class="pill">CoreLocation</span>
+            </div>
+          </article>
+
+          <!-- Teaching English Card -->
+          <article class="bento-card bento-edu reveal" style="--delay: 140ms">
+            <div class="card-icon sky-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+              </svg>
+            </div>
+            <h3 class="bento-title" data-i18n="eduCardTitle">English Education</h3>
+            <p class="bento-desc" data-i18n="eduCardDesc">
+              Teaching English shapes how I think about design and software: clear communication, patience, empathy, and making complex ideas approachable.
+            </p>
+            <div class="pill-row">
+              <span class="pill" data-i18n="pillTeaching">Teaching</span>
+              <span class="pill" data-i18n="pillMentoring">Mentoring</span>
+              <span class="pill" data-i18n="pillBilingual">EN / AR</span>
+            </div>
+          </article>
+
+          <!-- Outside Work Card -->
+          <article class="bento-card bento-life reveal" style="--delay: 180ms">
+            <div class="card-icon violet-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <line x1="6" y1="2" x2="6" y2="4"></line>
+                <line x1="10" y1="2" x2="10" y2="4"></line>
+                <line x1="14" y1="2" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3 class="bento-title" data-i18n="lifeCardTitle">Beyond the Screen</h3>
+            <p class="bento-desc" data-i18n="lifeCardDesc">
+              Always powered by a good cup of coffee. Outside of Xcode and classrooms, I'm a big fan of cats and games — both keep me inspired and balanced.
+            </p>
+            <div class="pill-row">
+              <span class="pill" data-i18n="pillCoffee">Coffee</span>
+              <span class="pill" data-i18n="pillCats">Cats</span>
+              <span class="pill" data-i18n="pillGames">Games</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work Section -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">02 / <span data-i18n="workEyebrow">SELECTED WORK</span></span>
+          <h2 class="section-title" data-i18n="workTitle">Projects &amp; experiments.</h2>
+          <p class="section-subtitle" data-i18n="workSubtitle">Real apps, web craft, and ongoing ideas across the Apple ecosystem.</p>
+        </div>
+
+        <!-- Featured Project: PixelSky -->
+        <article class="project-featured reveal" id="pixelsky-card" data-mood="sunny">
+          <div class="featured-visual">
+            <div class="pixel-backdrop" aria-hidden="true">
+              <div class="pixel-stars"></div>
+              <div class="pixel-rain"></div>
+              <div class="pixel-sun"></div>
+              <div class="pixel-hills"></div>
+            </div>
+
+            <div class="featured-icon-stage">
+              <img src="assets/pixelsky-icon.png" alt="PixelSky 16-bit pixel art app icon" class="app-squircle">
+              <span class="stage-caption" id="featured-mood-label">SUNNY DAY</span>
+            </div>
+
+            <div class="mood-bar" role="group" aria-label="Preview PixelSky animated sky themes">
+              <button type="button" class="mood-btn active" data-mood-target="sunny" data-mood-text="SUNNY DAY" data-i18n="moodSunny">Sunny</button>
+              <button type="button" class="mood-btn" data-mood-target="golden" data-mood-text="GOLDEN HOUR" data-i18n="moodGolden">Golden</button>
+              <button type="button" class="mood-btn" data-mood-target="night" data-mood-text="STARRY NIGHT" data-i18n="moodNight">Night</button>
+              <button type="button" class="mood-btn" data-mood-target="rain" data-mood-text="COZY RAIN" data-i18n="moodRain">Rain</button>
+            </div>
+          </div>
+
+          <div class="featured-content">
+            <div class="project-meta">
+              <span class="meta-badge accent-swift" data-i18n="featuredBadge">Featured iOS App</span>
+              <span class="meta-dot">•</span>
+              <span class="meta-year">SwiftUI · iOS 17+</span>
+            </div>
+
+            <h3 class="project-title">PixelSky</h3>
+            <p class="project-summary" data-i18n="pixelSkySummary">
+              A cozy, zero-dependency native SwiftUI weather app featuring hand-crafted 16×16 animated pixel sprites, 4×4 Bayer ordered-dither dynamic skies, an integer-scaled 5×7 bitmap pixel font, and retro stepped-corner forecast cards.
+            </p>
+
+            <ul class="feature-list">
+              <li data-i18n="psFeat1">Live forecasts &amp; city search via Open-Meteo API with offline caching</li>
+              <li data-i18n="psFeat2">24-hour temperature sparkline, 7-day range bars &amp; sun-arc horizon</li>
+              <li data-i18n="psFeat3">Built-in Sky Demo Switcher, °C/°F toggle &amp; optional CRT scanlines</li>
+            </ul>
+
+            <div class="tech-tags">
+              <span>SwiftUI</span>
+              <span>Canvas</span>
+              <span>Open-Meteo</span>
+              <span>CoreLocation</span>
+              <span>Zero Dependencies</span>
+            </div>
+
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary" id="open-pixelsky-modal">
+                <span data-i18n="viewArchitecture">View Architecture</span>
+                <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Secondary Work Grid -->
+        <div class="project-grid">
+          <article class="project-card reveal">
+            <div class="project-card-top">
+              <div class="card-badge-icon violet-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M2 12h20"></path>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <span class="status-chip live" data-i18n="statusLive">Live</span>
+            </div>
+
+            <h3 class="project-card-title" data-i18n="kbSiteTitle">KB Personal Portfolio</h3>
+            <p class="project-card-desc" data-i18n="kbSiteDesc">
+              A fast, responsive bilingual (English &amp; Arabic RTL) personal website hosted on GitHub Pages — built with semantic HTML, modern CSS, dark/light themes, and my custom handwritten signature mark.
+            </p>
+
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>RTL / AR</span>
+            </div>
+
+            <div class="project-card-links">
+              <a href="https://github.com/qxs2txvv7w-arch/KB" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span data-i18n="viewSource">Source on GitHub</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card reveal" style="--delay: 100ms">
+            <div class="project-card-top">
+              <div class="card-badge-icon swift-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </div>
+              <span class="status-chip exploring" data-i18n="statusExploring">In the Lab</span>
+            </div>
+
+            <h3 class="project-card-title" data-i18n="labTitle">iPadOS, macOS &amp; Learning Tools</h3>
+            <p class="project-card-desc" data-i18n="labDesc">
+              Ongoing SwiftUI experiments, interactive prototypes in Figma, and visual icon studies in Affinity — exploring how thoughtful apps can make everyday workflows and English learning more enjoyable.
+            </p>
+
+            <div class="tech-tags">
+              <span>iPadOS</span>
+              <span>macOS</span>
+              <span>Figma</span>
+              <span>Affinity</span>
+            </div>
+
+            <div class="project-card-links">
+              <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="text-link">
+                <span data-i18n="followGithub">Follow on GitHub</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toolkit & Workflow Section -->
+    <section class="section" id="toolkit">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-eyebrow">03 / <span data-i18n="toolkitEyebrow">TOOLKIT</span></span>
+          <h2 class="section-title" data-i18n="toolkitTitle">My creative workflow.</h2>
+          <p class="section-subtitle" data-i18n="toolkitSubtitle">The tools I spend most of my creative time surrounded by — always paired with a good cup of coffee.</p>
+        </div>
+
+        <div class="toolkit-grid">
+          <article class="tool-card reveal">
+            <div class="tool-step">01</div>
+            <div class="tool-icon figma-color" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
+                <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
+                <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
+                <path d="M5 19.5A3.5 3.5 0 0 1 8.5 16H12v3.5a3.5 3.5 0 1 1-7 0z"></path>
+                <path d="M5 12.5A3.5 3.5 0 0 1 8.5 9H12v7H8.5A3.5 3.5 0 0 1 5 12.5z"></path>
+              </svg>
+            </div>
+            <h3 class="tool-name">Figma</h3>
+            <span class="tool-role" data-i18n="toolFigmaRole">Prototyping</span>
+            <p class="tool-desc" data-i18n="toolFigmaDesc">Exploring layouts, interactive flows, and UI systems before writing a single line of code.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--delay: 70ms">
+            <div class="tool-step">02</div>
+            <div class="tool-icon affinity-color" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+            </div>
+            <h3 class="tool-name">Affinity</h3>
+            <span class="tool-role" data-i18n="toolAffinityRole">Design</span>
+            <p class="tool-desc" data-i18n="toolAffinityDesc">Crafting crisp vector graphics, custom icons, typography marks, and visual assets.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--delay: 140ms">
+            <div class="tool-step">03</div>
+            <div class="tool-icon xcode-color" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3 class="tool-name">Xcode</h3>
+            <span class="tool-role" data-i18n="toolXcodeRole">Building</span>
+            <p class="tool-desc" data-i18n="toolXcodeDesc">Bringing ideas to life natively with Swift and SwiftUI for iOS, iPadOS, and macOS.</p>
+          </article>
+
+          <article class="tool-card reveal" style="--delay: 210ms">
+            <div class="tool-step">04</div>
+            <div class="tool-icon coffee-color" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+                <line x1="6" y1="2" x2="6" y2="4"></line>
+                <line x1="10" y1="2" x2="10" y2="4"></line>
+                <line x1="14" y1="2" x2="14" y2="4"></line>
+              </svg>
+            </div>
+            <h3 class="tool-name" data-i18n="toolCoffeeName">Coffee &amp; Ideas</h3>
+            <span class="tool-role" data-i18n="toolCoffeeRole">Ritual</span>
+            <p class="tool-desc" data-i18n="toolCoffeeDesc">A good cup of coffee fuels patient debugging, lesson planning, and fresh creative sparks.</p>
+          </article>
+        </div>
+
+        <div class="workflow-bar reveal" aria-label="Design to build workflow">
+          <span class="wf-step" data-i18n="wfPrototype">Prototype</span>
+          <span class="wf-sep dir-arrow" aria-hidden="true">→</span>
+          <span class="wf-step" data-i18n="wfDesign">Design</span>
+          <span class="wf-sep dir-arrow" aria-hidden="true">→</span>
+          <span class="wf-step" data-i18n="wfBuild">Build</span>
+          <span class="wf-sep dir-arrow" aria-hidden="true">→</span>
+          <span class="wf-step" data-i18n="wfShare">Teach &amp; Share</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="section-eyebrow">04 / <span data-i18n="contactEyebrow">CONNECT</span></span>
+          <h2 class="contact-title" data-i18n="contactTitle">Let's build or learn something together.</h2>
+          <p class="contact-subtitle" data-i18n="contactSubtitle">
+            Whether you want to talk Swift, Apple apps, design, games, cats, or English teaching — my inbox is always open.
+          </p>
+
+          <div class="contact-actions">
+            <a href="mailto:bachirkahlaoui@icloud.com" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span data-i18n="emailMe">Email Me</span>
+            </a>
+
+            <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn" data-email="bachirkahlaoui@icloud.com">
+              <svg class="copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="check-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="copy-email-label" data-i18n="copyEmail">Copy Email</span>
+            </button>
+          </div>
+
+          <p class="email-address" dir="ltr">bachirkahlaoui@icloud.com</p>
+
+          <div class="social-cards">
+            <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="sc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"></path>
+                </svg>
+              </span>
+              <span class="sc-text">
+                <strong>GitHub</strong>
+                <small dir="ltr">@qxs2txvv7w-arch</small>
+              </span>
+            </a>
+
+            <a href="https://linkedin.com/in/bashir-kahlaoui-5a2b3a3b0" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="sc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+                </svg>
+              </span>
+              <span class="sc-text">
+                <strong>LinkedIn</strong>
+                <small dir="ltr">Bashir Kahlaoui</small>
+              </span>
+            </a>
+
+            <a href="https://x.com/BashirTheSecond" target="_blank" rel="noopener noreferrer" class="social-card">
+              <span class="sc-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                </svg>
+              </span>
+              <span class="sc-text">
+                <strong>X / Twitter</strong>
+                <small dir="ltr">@BashirTheSecond</small>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-signature.png" alt="Kahlaoui Bashir" class="footer-signature">
+        <p data-i18n="footerNote">© 2026 Kahlaoui Bashir. Built with care &amp; coffee.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top" data-i18n="backToTop">Back to top ↑</a>
+      </div>
     </div>
-</footer>
+  </footer>
+
+  <!-- PixelSky Architecture Modal -->
+  <div class="modal-backdrop" id="pixelsky-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <img src="assets/pixelsky-icon.png" alt="" class="modal-app-icon" width="44" height="44">
+          <div>
+            <h3 id="modal-title">PixelSky</h3>
+            <p data-i18n="modalSubtitle">Native SwiftUI 16-Bit Weather App · Zero Dependencies</p>
+          </div>
+        </div>
+        <button type="button" class="control-btn icon-btn modal-close" id="close-pixelsky-modal" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-grid">
+          <div class="modal-highlight">
+            <h4 data-i18n="modalHighlights">Key Highlights</h4>
+            <ul>
+              <li data-i18n="modH1">Dynamic 16-bit animated skies: Dawn, Clear Day, Golden Hour, Starry Night, Overcast, Misty Fog, Drizzle, Rain, Thunderstorm &amp; Snowfall.</li>
+              <li data-i18n="modH2">Custom 5×7 integer-scaled bitmap pixel font and 16×16 weather sprites drawn directly on SwiftUI Canvas.</li>
+              <li data-i18n="modH3">Open-Meteo live weather &amp; geocoding actor, CoreLocation GPS support, and offline UserDefaults caching.</li>
+              <li data-i18n="modH4">Requires Xcode 15+ and iOS 17+ — no CocoaPods, SPM packages, or API keys needed.</li>
+            </ul>
+          </div>
+
+          <div class="modal-tree-wrap" dir="ltr">
+            <h4 data-i18n="modalStructure">Project Structure</h4>
+            <pre class="tree-block"><code>PixelSky/
+├── PixelSkyApp.swift
+├── Models/
+│   └── WeatherModels.swift
+├── Services/
+│   ├── WeatherService.swift
+│   ├── LocationManager.swift
+│   └── WeatherStore.swift
+├── PixelArt/
+│   ├── PixelPalette.swift
+│   ├── PixelFont.swift
+│   ├── PixelSprites.swift
+│   ├── PixelComponents.swift
+│   └── PixelSkyBackdrop.swift
+└── Views/
+    ├── WeatherView.swift
+    ├── HourlyForecastCard.swift
+    ├── DailyForecastCard.swift
+    ├── WeatherMetricsGrid.swift
+    ├── CityPickerView.swift
+    └── SettingsView.swift</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>
