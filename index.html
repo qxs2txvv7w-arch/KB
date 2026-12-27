@@ -1,26 +1,33 @@
 <!DOCTYPE html>
+<!-- Set default language to English (LTR) and default theme to Dark mode -->
 <html lang="en" dir="ltr" data-theme="dark">
 <head>
+  <!-- Basic page metadata, SEO description, and mobile viewport settings -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kahlaoui Bashir — Apple Platform Developer &amp; English Educator</title>
   <meta name="description" content="Personal portfolio of Kahlaoui Bashir — Swift & SwiftUI developer building apps for iOS, iPadOS, and macOS, and English educator based in Algeria.">
   <meta name="author" content="Kahlaoui Bashir">
+
+  <!-- Open Graph metadata for nicer link previews when shared on social media -->
   <meta property="og:title" content="Kahlaoui Bashir — Apple Platform Developer & English Educator">
   <meta property="og:description" content="Crafting thoughtful apps for iOS, iPadOS, and macOS with Swift, alongside teaching English and sharing knowledge.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qxs2txvv7w-arch.github.io/KB/">
   <meta name="theme-color" content="#0b0c10">
 
+  <!-- Favicons (IDs allow script.js to swap between English 'B' and Arabic 'ب' icons) -->
   <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
   <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link id="favicon-ico" rel="shortcut icon" href="favicon/favicon.ico">
 
+  <!-- Google Fonts: Plus Jakarta Sans (UI), JetBrains Mono (code/labels), IBM Plex Sans Arabic & Marhey (Arabic RTL) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Marhey:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  <!-- Early inline script: restores saved theme and language (?lang=ar or localStorage) before first paint to prevent flashing -->
   <script>
     (function () {
       try {
@@ -39,12 +46,14 @@
     })();
   </script>
 
+  <!-- Main stylesheet containing layout, themes, animations, and responsive rules -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Accessibility skip link so keyboard users can jump straight past the navigation bar -->
   <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
 
-  <!-- Ambient Background Mesh -->
+  <!-- Decorative ambient background: blurred color orbs and a subtle fading grid overlay -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
@@ -52,9 +61,10 @@
     <div class="ambient-grid"></div>
   </div>
 
-  <!-- Floating Navigation -->
+  <!-- Fixed floating pill navigation bar with brand mark, section links, language & theme toggles -->
   <header class="site-header" id="site-header">
     <nav class="nav-pill" aria-label="Primary navigation">
+      <!-- Brand icon and name link back to the top of the page -->
       <a href="#top" class="brand" aria-label="Kahlaoui Bashir — Home">
         <span class="brand-mark" aria-hidden="true">
           <img src="favicon/favicon-32x32.png" alt="" id="brand-icon" width="22" height="22">
@@ -62,6 +72,7 @@
         <span class="brand-name" data-i18n="brandShort">Kahlaoui Bashir</span>
       </a>
 
+      <!-- Desktop navigation links (automatically highlighted on scroll by script.js) -->
       <ul class="nav-links" id="nav-links">
         <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
         <li><a href="#work" class="nav-link" data-i18n="navWork">Work</a></li>
@@ -69,11 +80,14 @@
         <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
       </ul>
 
+      <!-- Utility controls: EN/AR switcher, Dark/Light theme switcher, and mobile menu button -->
       <div class="nav-controls">
+        <!-- Toggles between English (LTR) and Arabic (RTL) -->
         <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
           <span class="lang-label">AR</span>
         </button>
 
+        <!-- Toggles between Dark and Light color themes -->
         <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
           <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
@@ -84,6 +98,7 @@
           </svg>
         </button>
 
+        <!-- Hamburger / close button shown only on small screens -->
         <button type="button" class="control-btn icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="8" x2="20" y2="8"></line>
@@ -97,6 +112,7 @@
       </div>
     </nav>
 
+    <!-- Collapsible mobile dropdown menu -->
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
       <a href="#about" class="mobile-link" data-i18n="navAbout">About</a>
       <a href="#work" class="mobile-link" data-i18n="navWork">Work</a>
@@ -106,27 +122,34 @@
   </header>
 
   <main id="main">
-    <!-- Hero Section -->
+    <!-- ==================== HERO SECTION ==================== -->
+    <!-- Introduces Kahlaoui Bashir with signature logo, headline, CTAs, social icons, and an interactive showcase window -->
     <section class="hero" id="top">
       <div class="container hero-grid">
+        <!-- Left column: intro badge, handwritten signature, headline, buttons, and social links -->
         <div class="hero-copy reveal">
+          <!-- Location and role status pill with animated green dot -->
           <div class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
             <span data-i18n="heroBadge">Algeria · iOS, iPadOS &amp; macOS Developer</span>
           </div>
 
+          <!-- Handwritten signature logo (automatically inverted to white in dark mode via CSS) -->
           <div class="signature-wrap" aria-label="Kahlaoui Bashir">
             <img src="assets/logo-signature.png" alt="Kahlaoui Bashir signature wordmark" class="signature-img">
           </div>
 
+          <!-- Main hero headline (uses data-i18n-html to preserve colored accent spans during translation) -->
           <h1 class="hero-title" data-i18n-html="heroTitle">
             Crafting thoughtful <span class="text-swift">Swift</span> apps &amp; teaching <span class="text-sky">English</span>.
           </h1>
 
+          <!-- Short introduction paragraph -->
           <p class="hero-subtitle" data-i18n="heroSubtitle">
             I design and build clean native experiences for iPhone, iPad, and Mac — combining software craft, curiosity for new tools, and a love for helping others learn and grow.
           </p>
 
+          <!-- Primary and secondary call-to-action buttons -->
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">
               <span data-i18n="heroCtaWork">Explore Work</span>
@@ -140,6 +163,7 @@
             </a>
           </div>
 
+          <!-- Compact row of social profile icon buttons (GitHub, X, LinkedIn, Email) -->
           <div class="hero-socials" aria-label="Social links">
             <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -165,9 +189,10 @@
           </div>
         </div>
 
-        <!-- Interactive Studio Window -->
+        <!-- Right column: interactive macOS-style window switching between a Swift profile snippet and a live PixelSky mini preview -->
         <div class="hero-visual reveal" style="--delay: 120ms">
           <div class="studio-window" role="region" aria-label="Interactive developer showcase">
+            <!-- Window title bar with decorative traffic-light dots and tab buttons -->
             <div class="window-chrome">
               <div class="window-dots" aria-hidden="true">
                 <span class="dot dot-red"></span>
@@ -175,6 +200,7 @@
                 <span class="dot dot-green"></span>
               </div>
 
+              <!-- Tabs controlled by script.js to toggle between panel-swift and panel-preview -->
               <div class="window-tabs" role="tablist" aria-label="Showcase tabs">
                 <button type="button" class="window-tab active" role="tab" aria-selected="true" aria-controls="panel-swift" id="tab-swift">
                   Profile.swift
@@ -186,7 +212,7 @@
             </div>
 
             <div class="window-body">
-              <!-- Tab 1: Swift Code -->
+              <!-- Tab 1: Syntax-highlighted Swift struct representing Bashir's profile (kept LTR even in Arabic mode) -->
               <div class="tab-panel active" id="panel-swift" role="tabpanel" aria-labelledby="tab-swift" dir="ltr">
                 <pre class="code-block"><code><span class="tok-kw">import</span> <span class="tok-type">SwiftUI</span>
 
@@ -209,7 +235,7 @@
                 </div>
               </div>
 
-              <!-- Tab 2: Live PixelSky Mini Preview -->
+              <!-- Tab 2: Interactive mini PixelSky card allowing visitors to switch sky gradient moods -->
               <div class="tab-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
                 <div class="mini-sky-card" id="mini-sky-card" data-sky="sunny">
                   <div class="mini-sky-top">
@@ -237,7 +263,8 @@
       </div>
     </section>
 
-    <!-- About Section (Bento Grid) -->
+    <!-- ==================== ABOUT SECTION (BENTO GRID) ==================== -->
+    <!-- Displays Bashir's story across a wide lead card and three focused pillar cards -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
@@ -246,7 +273,7 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Main Story -->
+          <!-- Full-width personal story card -->
           <article class="bento-card bento-story reveal">
             <div class="card-kicker">
               <span class="kicker-dot violet"></span>
@@ -260,7 +287,7 @@
             </p>
           </article>
 
-          <!-- Apple Platforms Card -->
+          <!-- Pillar 1: Native Apple platform development -->
           <article class="bento-card bento-swift reveal" style="--delay: 80ms">
             <div class="card-icon swift-bg" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -280,7 +307,7 @@
             </div>
           </article>
 
-          <!-- Teaching English Card -->
+          <!-- Pillar 2: Teaching English and clear communication -->
           <article class="bento-card bento-edu reveal" style="--delay: 140ms">
             <div class="card-icon sky-bg" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -299,7 +326,7 @@
             </div>
           </article>
 
-          <!-- Outside Work Card -->
+          <!-- Pillar 3: Personal interests outside coding -->
           <article class="bento-card bento-life reveal" style="--delay: 180ms">
             <div class="card-icon violet-bg" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -324,7 +351,8 @@
       </div>
     </section>
 
-    <!-- Selected Work Section -->
+    <!-- ==================== SELECTED WORK SECTION ==================== -->
+    <!-- Showcases PixelSky as a featured interactive project plus two secondary project cards -->
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
@@ -333,8 +361,9 @@
           <p class="section-subtitle" data-i18n="workSubtitle">Real apps, web craft, and ongoing ideas across the Apple ecosystem.</p>
         </div>
 
-        <!-- Featured Project: PixelSky -->
+        <!-- Featured Project Card: PixelSky (data-mood is switched by the mood buttons below) -->
         <article class="project-featured reveal" id="pixelsky-card" data-mood="sunny">
+          <!-- Visual side: animated pixel-style sky backdrop, app icon squircle, and sky mood controls -->
           <div class="featured-visual">
             <div class="pixel-backdrop" aria-hidden="true">
               <div class="pixel-stars"></div>
@@ -356,6 +385,7 @@
             </div>
           </div>
 
+          <!-- Content side: description, feature highlights, tech tags, and button to open the architecture modal -->
           <div class="featured-content">
             <div class="project-meta">
               <span class="meta-badge accent-swift" data-i18n="featuredBadge">Featured iOS App</span>
@@ -394,8 +424,9 @@
           </div>
         </article>
 
-        <!-- Secondary Work Grid -->
+        <!-- Secondary two-column project grid -->
         <div class="project-grid">
+          <!-- Card 1: This personal portfolio website -->
           <article class="project-card reveal">
             <div class="project-card-top">
               <div class="card-badge-icon violet-bg" aria-hidden="true">
@@ -431,6 +462,7 @@
             </div>
           </article>
 
+          <!-- Card 2: Ongoing experiments and design studies -->
           <article class="project-card reveal" style="--delay: 100ms">
             <div class="project-card-top">
               <div class="card-badge-icon swift-bg" aria-hidden="true">
@@ -467,7 +499,8 @@
       </div>
     </section>
 
-    <!-- Toolkit & Workflow Section -->
+    <!-- ==================== TOOLKIT & WORKFLOW SECTION ==================== -->
+    <!-- Four-card row highlighting Bashir's daily tools followed by a linear workflow summary bar -->
     <section class="section" id="toolkit">
       <div class="container">
         <div class="section-head reveal">
@@ -477,6 +510,7 @@
         </div>
 
         <div class="toolkit-grid">
+          <!-- Tool 1: Figma (prototyping) -->
           <article class="tool-card reveal">
             <div class="tool-step">01</div>
             <div class="tool-icon figma-color" aria-hidden="true">
@@ -493,6 +527,7 @@
             <p class="tool-desc" data-i18n="toolFigmaDesc">Exploring layouts, interactive flows, and UI systems before writing a single line of code.</p>
           </article>
 
+          <!-- Tool 2: Affinity (design & icons) -->
           <article class="tool-card reveal" style="--delay: 70ms">
             <div class="tool-step">02</div>
             <div class="tool-icon affinity-color" aria-hidden="true">
@@ -508,6 +543,7 @@
             <p class="tool-desc" data-i18n="toolAffinityDesc">Crafting crisp vector graphics, custom icons, typography marks, and visual assets.</p>
           </article>
 
+          <!-- Tool 3: Xcode (native development) -->
           <article class="tool-card reveal" style="--delay: 140ms">
             <div class="tool-step">03</div>
             <div class="tool-icon xcode-color" aria-hidden="true">
@@ -521,6 +557,7 @@
             <p class="tool-desc" data-i18n="toolXcodeDesc">Bringing ideas to life natively with Swift and SwiftUI for iOS, iPadOS, and macOS.</p>
           </article>
 
+          <!-- Tool 4: Coffee & creative ritual -->
           <article class="tool-card reveal" style="--delay: 210ms">
             <div class="tool-step">04</div>
             <div class="tool-icon coffee-color" aria-hidden="true">
@@ -538,6 +575,7 @@
           </article>
         </div>
 
+        <!-- Compact summary bar showing the step-by-step creative pipeline (arrows flip automatically in RTL) -->
         <div class="workflow-bar reveal" aria-label="Design to build workflow">
           <span class="wf-step" data-i18n="wfPrototype">Prototype</span>
           <span class="wf-sep dir-arrow" aria-hidden="true">→</span>
@@ -550,7 +588,8 @@
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- ==================== CONTACT SECTION ==================== -->
+    <!-- Direct email button, one-click clipboard copy button, and social profile cards -->
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
@@ -560,6 +599,7 @@
             Whether you want to talk Swift, Apple apps, design, games, cats, or English teaching — my inbox is always open.
           </p>
 
+          <!-- Primary contact actions: open email client or copy email address -->
           <div class="contact-actions">
             <a href="mailto:bachirkahlaoui@icloud.com" class="btn btn-primary btn-lg">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -569,6 +609,7 @@
               <span data-i18n="emailMe">Email Me</span>
             </a>
 
+            <!-- Button handled by script.js to copy data-email to the clipboard with visual confirmation -->
             <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn" data-email="bachirkahlaoui@icloud.com">
               <svg class="copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -583,6 +624,7 @@
 
           <p class="email-address" dir="ltr">bachirkahlaoui@icloud.com</p>
 
+          <!-- Social profile cards grid -->
           <div class="social-cards">
             <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-card">
               <span class="sc-icon" aria-hidden="true">
@@ -625,6 +667,8 @@
     </section>
   </main>
 
+  <!-- ==================== FOOTER ==================== -->
+  <!-- Signature mark, copyright notice, and smooth back-to-top link -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -637,9 +681,11 @@
     </div>
   </footer>
 
-  <!-- PixelSky Architecture Modal -->
+  <!-- ==================== PIXELSKY ARCHITECTURE MODAL ==================== -->
+  <!-- Hidden dialog opened by #open-pixelsky-modal showing technical highlights and folder structure -->
   <div class="modal-backdrop" id="pixelsky-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog">
+      <!-- Modal header with app icon, title, and close button -->
       <div class="modal-header">
         <div class="modal-title-group">
           <img src="assets/pixelsky-icon.png" alt="" class="modal-app-icon" width="44" height="44">
@@ -656,6 +702,7 @@
         </button>
       </div>
 
+      <!-- Modal body: two-column layout with key features and directory tree -->
       <div class="modal-body">
         <div class="modal-grid">
           <div class="modal-highlight">
@@ -668,6 +715,7 @@
             </ul>
           </div>
 
+          <!-- Directory tree forced LTR so ASCII tree connectors render cleanly in Arabic mode -->
           <div class="modal-tree-wrap" dir="ltr">
             <h4 data-i18n="modalStructure">Project Structure</h4>
             <pre class="tree-block"><code>PixelSky/
@@ -697,6 +745,7 @@
     </div>
   </div>
 
+  <!-- Main JavaScript file handling theme/language toggles, tabs, modal, copy email, and scroll animations -->
   <script src="script.js"></script>
 </body>
 </html>

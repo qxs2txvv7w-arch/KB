@@ -1,17 +1,22 @@
 <!DOCTYPE html>
+<!-- Arabic entry page: preserves old links to Arabic.html and redirects to the main site in Arabic (RTL) mode -->
 <html lang="ar" dir="rtl">
 <head>
+  <!-- Document encoding, meta refresh fallback redirect, and mobile viewport -->
   <meta charset="UTF-8">
   <meta http-equiv="refresh" content="0; url=index.html?lang=ar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>كحلاوي بشير</title>
+  <!-- Arabic 'ب' favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="arabic-favicon/favicon-32x32.png">
+  <!-- Immediately save Arabic language preference and redirect without adding a history entry -->
   <script>
     try { localStorage.setItem('kb-lang', 'ar'); } catch (e) {}
     window.location.replace('index.html?lang=ar');
   </script>
 </head>
 <body>
+  <!-- Manual fallback link if automatic redirect is disabled -->
   <p><a href="index.html?lang=ar">الانتقال إلى الموقع الشخصي — كحلاوي بشير</a></p>
 </body>
 </html>

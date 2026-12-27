@@ -3,6 +3,8 @@
    ========================================================================== */
 
 (() => {
+  /* ---------- 1. TRANSLATION DICTIONARY (ENGLISH & ARABIC) ---------- */
+  /* Maps every data-i18n / data-i18n-html key in index.html to English and Arabic copy */
   const translations = {
     en: {
       pageTitle: 'Kahlaoui Bashir — Apple Platform Developer & English Educator',
@@ -174,6 +176,8 @@
     },
   };
 
+  /* ---------- 2. DOM REFERENCES ---------- */
+  /* Caches elements used for theme, language, and favicon swapping */
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const langBtn = document.getElementById('lang-toggle');
@@ -183,6 +187,8 @@
   const fav16 = document.getElementById('favicon-16');
   const favIco = document.getElementById('favicon-ico');
 
+  /* ---------- 3. THEME & LANGUAGE HELPERS ---------- */
+  /* Updates data-theme, browser address bar theme color, and saves choice in localStorage */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -193,22 +199,26 @@
     try { localStorage.setItem('kb-theme', theme); } catch (e) {}
   }
 
+  /* Switches language (EN/AR), text direction (LTR/RTL), page copy, title, and favicon set */
   function applyLang(lang) {
     const dict = translations[lang] || translations.en;
     root.setAttribute('lang', lang);
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.title = dict.pageTitle;
 
+    // Replace plain text content for elements with data-i18n
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key] !== undefined) el.textContent = dict[key];
     });
 
+    // Replace formatted HTML content (keeping colored accent spans) for elements with data-i18n-html
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const key = el.getAttribute('data-i18n-html');
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
 
+    // Update the language toggle button label to show the opposite language code
     if (langBtn) {
       const label = langBtn.querySelector('.lang-label');
       if (label) label.textContent = lang === 'ar' ? 'EN' : 'AR';
@@ -226,7 +236,7 @@
     try { localStorage.setItem('kb-lang', lang); } catch (e) {}
   }
 
-  // Initialize persisted theme & language
+  // Apply saved theme and language on startup and wire up toggle button clicks
   applyTheme(root.getAttribute('data-theme') || 'dark');
   applyLang(root.getAttribute('lang') === 'ar' ? 'ar' : 'en');
 
@@ -244,7 +254,8 @@
     });
   }
 
-  // Mobile Menu
+  /* ---------- 4. MOBILE NAVIGATION MENU ---------- */
+  /* Toggles dropdown menu on small screens and closes it on link click or Escape key */
   const menuBtn = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (menuBtn && mobileMenu) {
@@ -265,7 +276,8 @@
     });
   }
 
-  // Hero Studio Window Tabs
+  /* ---------- 5. HERO STUDIO WINDOW TABS ---------- */
+  /* Switches between the Profile.swift code snippet tab and the PixelSky mini preview tab */
   const tabs = document.querySelectorAll('.window-tab');
   const panels = document.querySelectorAll('.tab-panel');
   tabs.forEach((tab) => {
@@ -284,7 +296,8 @@
     });
   });
 
-  // Hero Mini PixelSky Switcher
+  /* ---------- 6. HERO MINI PIXELSKY MOOD SWITCHER ---------- */
+  /* Changes the mini preview card's sky gradient (sunny / golden / night / rain) and label */
   const miniCard = document.getElementById('mini-sky-card');
   const miniLabel = document.getElementById('mini-sky-label');
   document.querySelectorAll('.sky-chip').forEach((chip) => {
@@ -296,7 +309,8 @@
     });
   });
 
-  // Featured PixelSky Mood Switcher
+  /* ---------- 7. FEATURED PIXELSKY MOOD SWITCHER ---------- */
+  /* Updates the large PixelSky showcase backdrop, stars/rain layers, and caption text */
   const featuredCard = document.getElementById('pixelsky-card');
   const featuredLabel = document.getElementById('featured-mood-label');
   document.querySelectorAll('.mood-btn').forEach((btn) => {
@@ -308,7 +322,8 @@
     });
   });
 
-  // PixelSky Architecture Modal
+  /* ---------- 8. PIXELSKY ARCHITECTURE MODAL ---------- */
+  /* Opens/closes the project structure modal, locks background scroll, and restores keyboard focus */
   const modal = document.getElementById('pixelsky-modal');
   const openModalBtn = document.getElementById('open-pixelsky-modal');
   const closeModalBtn = document.getElementById('close-pixelsky-modal');
@@ -340,7 +355,8 @@
     if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
   });
 
-  // Copy Email Button
+  /* ---------- 9. COPY EMAIL TO CLIPBOARD ---------- */
+  /* Copies email using Clipboard API (with textarea fallback) and shows temporary checkmark feedback */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   let copyTimer = null;
@@ -370,7 +386,8 @@
     });
   }
 
-  // Scroll Reveal with IntersectionObserver
+  /* ---------- 10. SCROLL REVEAL ANIMATIONS ---------- */
+  /* Uses IntersectionObserver to fade elements in once they enter the viewport */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -389,7 +406,8 @@
     revealEls.forEach((el) => el.classList.add('in-view'));
   }
 
-  // Active Nav Link on Scroll
+  /* ---------- 11. ACTIVE NAV LINK SCROLL-SPY ---------- */
+  /* Highlights the matching link in the floating navigation bar as the user scrolls through sections */
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   if ('IntersectionObserver' in window && sections.length && navLinks.length) {

@@ -3,6 +3,8 @@
    Supports Dark (default) & Light themes + English (LTR) / Arabic (RTL)
    ========================================================================== */
 
+/* ---------- 1. DESIGN TOKENS & DARK THEME (DEFAULT) ---------- */
+/* Stores reusable fonts, accent colors, surfaces, borders, shadows, and corner radii */
 :root {
   /* Fonts */
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -49,6 +51,8 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* ---------- 2. LIGHT THEME OVERRIDES ---------- */
+/* Activated when data-theme="light" is set on <html>; honors the original #f6f2fa lavender-white tint */
 [data-theme="light"] {
   --bg: #f7f5fa; /* Honors original #f6f2fa soft lavender-white */
   --bg-elevated: #ffffff;
@@ -78,7 +82,8 @@
   --code-bg: #14161f;
 }
 
-/* Reset & Base */
+/* ---------- 3. BASE RESET, TYPOGRAPHY & ARABIC RTL ---------- */
+/* Normalizes sizing, scroll behavior, focus outlines, and Arabic font overrides */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -132,6 +137,7 @@ button {
   outline-offset: 3px;
 }
 
+/* Skip link stays off-screen until focused via keyboard */
 .skip-link {
   position: fixed;
   top: -100%;
@@ -148,12 +154,14 @@ button {
   top: 16px;
 }
 
+/* Centers page content with consistent horizontal side margins */
 .container {
   width: min(100% - 40px, var(--container-max));
   margin-inline: auto;
 }
 
-/* Ambient Background */
+/* ---------- 4. AMBIENT BACKGROUND MESH ---------- */
+/* Fixed non-interactive layer with blurred colored orbs and a masked square grid */
 .ambient-bg {
   position: fixed;
   inset: 0;
@@ -206,7 +214,8 @@ button {
   -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 25%, black 30%, transparent 100%);
 }
 
-/* Header & Floating Pill Nav */
+/* ---------- 5. FLOATING PILL NAVIGATION & MOBILE MENU ---------- */
+/* Frosted glass header pinned to the top with language/theme buttons and dropdown menu */
 .site-header {
   position: fixed;
   top: 18px;
@@ -330,7 +339,7 @@ html[dir="rtl"] .nav-pill {
   padding: 0;
 }
 
-/* Theme toggle icon visibility */
+/* Shows sun icon in dark mode and moon icon in light mode */
 [data-theme="dark"] .icon-moon,
 [data-theme="light"] .icon-sun {
   display: none;
@@ -340,6 +349,7 @@ html[dir="rtl"] .nav-pill {
   display: none;
 }
 
+/* Swaps hamburger icon for X icon when mobile menu is expanded */
 .menu-btn .icon-close,
 .menu-btn[aria-expanded="true"] .icon-menu {
   display: none;
@@ -378,11 +388,11 @@ html[dir="rtl"] .nav-pill {
   color: var(--text);
 }
 
-/* Color Accent Utilities */
+/* ---------- 6. SHARED UTILITIES & BUTTONS ---------- */
+/* Color highlight classes, pill buttons, and RTL arrow mirroring */
 .text-swift { color: var(--swift); font-weight: 700; }
 .text-sky { color: var(--sky); font-weight: 700; }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -432,11 +442,13 @@ html[dir="rtl"] .nav-pill {
   border-color: var(--violet);
 }
 
+/* Horizontally flips directional arrows in Arabic RTL mode */
 html[dir="rtl"] .dir-arrow {
   transform: scaleX(-1);
 }
 
-/* Hero Section */
+/* ---------- 7. HERO SECTION ---------- */
+/* Two-column intro layout with pulsing status badge, signature logo, and social buttons */
 .hero {
   padding-top: clamp(120px, 16vh, 168px);
   padding-bottom: clamp(56px, 8vh, 96px);
@@ -542,7 +554,8 @@ html[lang="ar"] .hero-title {
   transform: translateY(-2px);
 }
 
-/* Hero Interactive Studio Window */
+/* ---------- 8. INTERACTIVE HERO STUDIO WINDOW ---------- */
+/* Styles the macOS-like tabbed card, Swift syntax highlighting, and mini PixelSky weather preview */
 .studio-window {
   border-radius: var(--radius-lg);
   background: var(--bg-card);
@@ -636,6 +649,7 @@ html[lang="ar"] .hero-title {
   overflow-x: auto;
 }
 
+/* Swift code syntax token colors */
 .tok-kw { color: #f472b6; font-weight: 500; }
 .tok-type { color: #7dd3fc; }
 .tok-str { color: #fdba74; }
@@ -664,7 +678,7 @@ html[lang="ar"] .hero-title {
   background: var(--swift-soft);
 }
 
-/* Mini PixelSky Interactive Preview inside Hero Window */
+/* Mini PixelSky sky-theme card inside Tab 2 */
 .mini-sky-card {
   position: relative;
   border-radius: var(--radius-md);
@@ -679,6 +693,7 @@ html[lang="ar"] .hero-title {
   transition: background 0.45s var(--ease);
 }
 
+/* Alternate sky palettes controlled via data-sky attribute */
 .mini-sky-card[data-sky="golden"] {
   background: linear-gradient(180deg, #52336d 0%, #c85c54 44%, #f4a45a 68%, #3b4b43 68%, #24312b 100%);
 }
@@ -766,7 +781,8 @@ html[lang="ar"] .hero-title {
   border-color: #ffffff;
 }
 
-/* Sections */
+/* ---------- 9. SHARED SECTION HEADINGS ---------- */
+/* Vertical spacing, monospace eyebrows, titles, and subtitles used by every section */
 .section {
   padding-block: clamp(56px, 8vw, 96px);
 }
@@ -806,7 +822,8 @@ html[lang="ar"] .section-title {
   font-size: 1.02rem;
 }
 
-/* Bento About Grid */
+/* ---------- 10. ABOUT BENTO GRID ---------- */
+/* Three-column modular card grid with a full-width story banner across the top */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -910,7 +927,8 @@ html[lang="ar"] .section-title {
   color: var(--text-secondary);
 }
 
-/* Featured Project: PixelSky */
+/* ---------- 11. FEATURED WORK: PIXELSKY ---------- */
+/* Split showcase card with animated sky gradients, twinkling stars, rain effect, and mood buttons */
 .project-featured {
   display: grid;
   grid-template-columns: 0.92fr 1.08fr;
@@ -940,6 +958,7 @@ html[lang="ar"] .section-title {
   transition: background 0.55s var(--ease);
 }
 
+/* Sky theme gradients triggered by clicking Sunny / Golden / Night / Rain */
 .project-featured[data-mood="golden"] .pixel-backdrop {
   background: linear-gradient(180deg, #4b2d68 0%, #b54f52 38%, #f0954d 64%, #f7cb74 70%, #3d5244 70%, #24332a 100%);
 }
@@ -952,6 +971,7 @@ html[lang="ar"] .section-title {
   background: linear-gradient(180deg, #273446 0%, #465b73 48%, #637991 70%, #2c4641 70%, #1d312d 100%);
 }
 
+/* Star dots shown only when data-mood="night" */
 .pixel-stars {
   position: absolute;
   inset: 0;
@@ -971,6 +991,7 @@ html[lang="ar"] .section-title {
   opacity: 0.95;
 }
 
+/* Animated diagonal raindrops shown only when data-mood="rain" */
 .pixel-rain {
   position: absolute;
   inset: 0;
@@ -996,7 +1017,7 @@ html[lang="ar"] .section-title {
   to { background-position: -18px 64px; }
 }
 
-/* Bayer checkerboard shimmer band */
+/* Subtle checkerboard texture echoing Bayer dithering */
 .pixel-backdrop::after {
   content: "";
   position: absolute;
@@ -1141,7 +1162,8 @@ html[lang="ar"] .section-title {
   color: var(--text-secondary);
 }
 
-/* Secondary Project Grid */
+/* ---------- 12. SECONDARY PROJECT CARDS ---------- */
+/* Balanced two-column grid for the portfolio card and ongoing experiments card */
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1233,7 +1255,8 @@ html[lang="ar"] .section-title {
   opacity: 0.88;
 }
 
-/* Toolkit Section */
+/* ---------- 13. TOOLKIT & WORKFLOW BAR ---------- */
+/* Four-column grid of tool cards and horizontal step indicator bar */
 .toolkit-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1324,7 +1347,8 @@ html[lang="ar"] .section-title {
   display: inline-block;
 }
 
-/* Contact Section */
+/* ---------- 14. CONTACT CARD & SOCIAL LINKS ---------- */
+/* Centered CTA card with copy-email feedback state and three social link cards */
 .contact-section {
   padding-bottom: 48px;
 }
@@ -1368,6 +1392,7 @@ html[lang="ar"] .contact-title {
   margin-bottom: 14px;
 }
 
+/* Swaps copy icon for emerald checkmark after copying the email */
 .check-icon,
 #copy-email-btn.copied .copy-icon {
   display: none;
@@ -1438,7 +1463,8 @@ html[lang="ar"] .contact-title {
   color: var(--text-muted);
 }
 
-/* Footer */
+/* ---------- 15. FOOTER ---------- */
+/* Bottom row with signature logo, copyright text, and back-to-top anchor */
 .site-footer {
   padding: 28px 0 42px;
   border-top: 1px solid var(--border);
@@ -1482,7 +1508,8 @@ html[lang="ar"] .contact-title {
   color: var(--violet);
 }
 
-/* Modal */
+/* ---------- 16. PIXELSKY ARCHITECTURE MODAL ---------- */
+/* Centered overlay dialog displaying PixelSky technical details and file structure */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -1582,7 +1609,8 @@ html[lang="ar"] .contact-title {
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Scroll Reveal */
+/* ---------- 17. SCROLL REVEAL & REDUCED MOTION ---------- */
+/* Smooth fade-and-slide entrance when elements scroll into view; disabled for users who prefer reduced motion */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -1601,7 +1629,8 @@ html[lang="ar"] .contact-title {
   .status-dot, .pixel-rain { animation: none !important; }
 }
 
-/* Responsive Breakpoints */
+/* ---------- 18. RESPONSIVE BREAKPOINTS ---------- */
+/* Adapts grids, navigation bar, and spacing for tablets (<=980px) and phones (<=720px) */
 @media (max-width: 980px) {
   .hero-grid,
   .project-featured,
