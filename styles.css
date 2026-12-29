@@ -13,8 +13,9 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Fraunces", "Plus Jakarta Sans", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-ar: "IBM Plex Sans Arabic", "Plus Jakarta Sans", sans-serif;
-  --font-ar-display: "Marhey", "IBM Plex Sans Arabic", sans-serif;
+  /* Apple-style Arabic font stack: native SF Arabic on Apple devices, Alexandria/IBM Plex Sans Arabic elsewhere */
+  --font-ar: "SF Arabic", -apple-system, BlinkMacSystemFont, "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --font-ar-display: "SF Arabic", -apple-system, BlinkMacSystemFont, "Alexandria", "IBM Plex Sans Arabic", sans-serif;
 
   /* Core Cream, White & Purple Illustration Palette */
   --bg: #f9f5ec;                /* Warm ivory cream matching the hero desk illustration */
@@ -545,8 +546,9 @@ html[dir="rtl"] .dir-arrow {
 
 html[lang="ar"] .hero-title {
   font-family: var(--font-ar-display);
-  line-height: 1.32;
-  font-size: clamp(1.95rem, 3.6vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.28;
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
 }
 
 .hero-subtitle {
