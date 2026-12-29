@@ -1,6 +1,6 @@
 /* ==========================================================================
    Kahlaoui Bashir — Portfolio Interactions, Theme & Bilingual (EN/AR) i18n
-   Default Theme: Coral Sunset & Forest Teal ("light")
+   Default Theme: Painterly White, Cream & Purple ("light")
    ========================================================================== */
 
 (() => {
@@ -38,7 +38,7 @@
       statusLive: 'Live',
       statusExploring: 'In the Lab',
       kbSiteTitle: 'KB Personal Portfolio',
-      kbSiteDesc: 'A fast, responsive bilingual (English & Arabic RTL) personal website hosted on GitHub Pages — inspired by a coral sunset & deep forest teal illustration theme with my handwritten signature mark.',
+      kbSiteDesc: 'A fast, responsive bilingual (English & Arabic RTL) personal website hosted on GitHub Pages — styled with painterly white, cream & purple illustrations and my handwritten signature mark.',
       viewSource: 'Source on GitHub',
       labTitle: 'iPadOS, macOS & Learning Tools',
       labDesc: 'Ongoing SwiftUI experiments, interactive prototypes in Figma, and visual icon studies in Affinity — exploring how thoughtful apps can make everyday workflows and English learning more enjoyable.',
@@ -99,7 +99,7 @@
       statusLive: 'مباشر',
       statusExploring: 'في المختبر',
       kbSiteTitle: 'موقع كحلاوي بشير الشخصي',
-      kbSiteDesc: 'موقع شخصي سريع ومتجاوب ثنائي اللغة (العربية RTL والإنجليزية) مستضاف على GitHub Pages، مستوحى من ألوان غروب مرجاني مع درجات التركواز الداكن وتوقيعي الخاص.',
+      kbSiteDesc: 'موقع شخصي سريع ومتجاوب ثنائي اللغة (العربية RTL والإنجليزية) مستضاف على GitHub Pages، مصمم برسومات فنية بالأبيض والكريمي والبنفسجي مع توقيعي الخاص.',
       viewSource: 'الكود على GitHub',
       labTitle: 'تجارب iPadOS و macOS وأدوات التعلّم',
       labDesc: 'تجارب مستمرة بـ SwiftUI، ونماذج تفاعلية في Figma، وتصاميم أيقونات في Affinity لاستكشاف طرق جعل التطبيقات اليومية وتعلّم الإنجليزية أكثر متعة.',
@@ -142,15 +142,15 @@
   const favIco = document.getElementById('favicon-ico');
 
   /* ---------- 3. THEME & LANGUAGE HELPERS ---------- */
-  /* Updates data-theme (coral sunset light / midnight pine dark), meta theme-color, and persists under kb-theme-v3 */
+  /* Updates data-theme (cream & purple light / twilight plum dark), meta theme-color, and persists under kb-theme-v4 */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0f1c1e' : '#fdf2f0');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#181124' : '#fbf7f0');
     if (themeBtn) {
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to coral sunset theme' : 'Switch to midnight pine theme');
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to cream & purple theme' : 'Switch to twilight plum theme');
     }
-    try { localStorage.setItem('kb-theme-v3', theme); } catch (e) {}
+    try { localStorage.setItem('kb-theme-v4', theme); } catch (e) {}
   }
 
   /* Switches language (EN/AR), direction (LTR/RTL), translated copy, and favicon set */

@@ -14,7 +14,7 @@
   <meta property="og:description" content="Crafting thoughtful apps for iOS, iPadOS, and macOS with Swift, alongside teaching English and sharing knowledge.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qxs2txvv7w-arch.github.io/KB/">
-  <meta name="theme-color" content="#fdf2f0">
+  <meta name="theme-color" content="#fbf7f0">
 
   <!-- Favicons (IDs let script.js swap between English 'B' and Arabic 'ب' icons) -->
   <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
@@ -27,11 +27,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Early inline script: restores saved theme (v3 defaults to Coral Sunset & Teal light) and language before first paint -->
+  <!-- Early inline script: restores saved theme (v4 defaults to White, Cream & Purple painterly light) and language before first paint -->
   <script>
     (function () {
       try {
-        const savedTheme = localStorage.getItem('kb-theme-v3');
+        const savedTheme = localStorage.getItem('kb-theme-v4');
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
@@ -46,8 +46,8 @@
     })();
   </script>
 
-  <!-- Main coral sunset & forest teal stylesheet (version query busts browser cache after updates) -->
-  <link rel="stylesheet" href="styles.css?v=6">
+  <!-- Main painterly white, cream & purple stylesheet (version query busts browser cache after updates) -->
+  <link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
   <!-- Accessibility skip link for keyboard navigation -->
@@ -141,12 +141,12 @@
 
         <!-- Right column: illustrated studio window defaulting to the custom desk illustration -->
         <div class="hero-visual reveal" style="--delay: 120ms">
-          <!-- Floating decorative four-point sparkle doodles in coral & sage -->
+          <!-- Floating decorative four-point sparkle doodles in lavender & cream -->
           <svg class="doodle-sparkle sp-1" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
-            <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="#f7b7b4" stroke="#142e32" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="#d8c7f8" stroke="#261838" stroke-width="1.8" stroke-linejoin="round"></path>
           </svg>
           <svg class="doodle-sparkle sp-2" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#b4cac9" stroke="#142e32" stroke-width="1.6" stroke-linejoin="round"></path>
+            <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#fbf2e2" stroke="#261838" stroke-width="1.6" stroke-linejoin="round"></path>
           </svg>
 
           <div class="studio-window" role="region" aria-label="Interactive illustrated studio showcase">
@@ -169,10 +169,10 @@
             </div>
 
             <div class="window-body">
-              <!-- Tab 1 (default): Coral sunset & deep teal trees artwork -->
+              <!-- Tab 1 (default): Painterly white, cream & purple landscape artwork -->
               <div class="tab-panel active" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
                 <div class="hero-art-stage">
-                  <img src="assets/sunset-trees.jpg" alt="Serene landscape illustration of deep teal trees against a coral pink sunset sky and misty sage hills" class="hero-art-img">
+                  <img src="assets/purple-landscape.jpg" alt="Painterly landscape illustration with deep plum trees, misty lilac hills, foreground botanical grass silhouettes, and cream clouds" class="hero-art-img">
                 </div>
                 <div class="window-footer-bar">
                   <span class="mono-pill pill-lavender">Xcode</span>
@@ -235,9 +235,9 @@
               </p>
             </div>
 
-            <!-- Custom white-background coral & teal spot illustration (blends directly into the white card) -->
+            <!-- Painterly white, cream & purple study scene illustration -->
             <div class="story-art">
-              <img src="assets/about-spot-teal.jpg" alt="Cute white cat peeking over an open teal book with a steaming coffee mug, coral game controller, and sage leaves" class="story-art-img">
+              <img src="assets/evening-study.jpg" alt="Serene silhouette illustration of a cat sitting beside an open book, steaming coffee mug, laptop, and leaves by a window overlooking lavender hills and cream clouds" class="story-art-img">
             </div>
           </article>
 
@@ -331,7 +331,7 @@
 
             <h3 class="project-card-title" data-i18n="kbSiteTitle">KB Personal Portfolio</h3>
             <p class="project-card-desc" data-i18n="kbSiteDesc">
-              A fast, responsive bilingual (English &amp; Arabic RTL) personal website hosted on GitHub Pages — inspired by a coral sunset &amp; deep forest teal illustration theme with my handwritten signature mark.
+              A fast, responsive bilingual (English &amp; Arabic RTL) personal website hosted on GitHub Pages — styled with painterly white, cream &amp; purple illustrations and my handwritten signature mark.
             </p>
 
             <div class="tech-tags">
@@ -563,6 +563,6 @@
   </footer>
 
   <!-- Portfolio interactions, bilingual EN/AR switching, and theme persistence -->
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>

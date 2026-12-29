@@ -1,12 +1,12 @@
 /* ==========================================================================
-   Kahlaoui Bashir — Coral Sunset & Forest Teal Illustration Theme
-   Default: Coral Sunset & Deep Teal ("light")
-   Optional Toggle: Midnight Pine ("dark")
+   Kahlaoui Bashir — Painterly White, Cream & Purple Illustration Theme
+   Default: Cream, White & Plum-Purple Landscape ("light")
+   Optional Toggle: Twilight Plum ("dark")
    Supports English (LTR) & Arabic (RTL)
    ========================================================================== */
 
-/* ---------- 1. DESIGN TOKENS — CORAL SUNSET & FOREST TEAL (DEFAULT) ---------- */
-/* Sampled from assets/sunset-trees.jpg: coral-rose sky, blush horizon, misty sage hills, deep teal foliage */
+/* ---------- 1. DESIGN TOKENS — WHITE, CREAM & PURPLE (DEFAULT) ---------- */
+/* Sampled from assets/purple-landscape.jpg & assets/evening-study.jpg */
 :root,
 [data-theme="light"] {
   /* Fonts */
@@ -17,41 +17,41 @@
   --font-ar: "SF Arabic", -apple-system, BlinkMacSystemFont, "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
   --font-ar-display: "SF Arabic", -apple-system, BlinkMacSystemFont, "Alexandria", "IBM Plex Sans Arabic", sans-serif;
 
-  /* Core Sunset Coral, Blush & Forest Teal Palette */
-  --bg: #fdf2f0;                /* Pale blush-ivory sunset horizon */
-  --bg-alt: #f9dbd7;            /* Soft rose-peach wash */
-  --bg-card: #ffffff;           /* Crisp white blending with about-spot-teal.jpg */
-  --bg-card-hover: #fffbfa;
-  --bg-glass: rgba(255, 250, 249, 0.88);
-  --ink: #14282b;               /* Deep slate-pine silhouette ink */
-  --text: #14282b;
-  --text-secondary: #3f585c;    /* Muted pine-slate body text */
-  --text-muted: #668082;        /* Misty sage-teal muted label */
+  /* Core White, Cream & Plum-Purple Palette */
+  --bg: #fbf7f0;                /* Warm ivory cream sky horizon */
+  --bg-alt: #f3ecfa;            /* Soft misty lavender-cream wash */
+  --bg-card: #ffffff;           /* Crisp white card surface */
+  --bg-card-hover: #fffefe;
+  --bg-glass: rgba(255, 253, 255, 0.88);
+  --ink: #261838;               /* Deep silhouetted plum ink */
+  --text: #261838;
+  --text-secondary: #534369;    /* Muted twilight plum body text */
+  --text-muted: #7b6c92;        /* Soft misty lilac-gray metadata */
 
-  /* Brand & Complementary Nature Accents */
-  --purple: #1e545b;            /* Primary interactive forest teal */
-  --purple-deep: #143b40;       /* Deep canopy hover teal */
-  --purple-soft: #e6eff0;       /* Soft misty-sage tint */
-  --lilac: #f5b3b0;             /* Warm coral-blush offset shadow & highlight */
-  --cream-chip: #fde7e4;        /* Soft blush chip background */
-  --swift: #d25c5e;             /* Rich sunset coral accent for highlights */
-  --sky: #2d6f76;               /* Deep sea-teal accent */
-  --sky-soft: #e3f0f0;
-  --emerald: #1f6e5c;
-  --emerald-soft: #dff2ec;
+  /* Brand & Complementary Soft Accents */
+  --purple: #643fa8;            /* Primary rich plum-violet */
+  --purple-deep: #4b2b86;       /* Deep twilight hover purple */
+  --purple-soft: #efe8fb;       /* Soft lavender cloud tint */
+  --lilac: #d8c7f6;             /* Pastel lilac offset shadow & highlight */
+  --cream-chip: #f8efe0;        /* Warm cream chip background */
+  --swift: #9b527e;             /* Soft dusky-plum rose accent */
+  --sky: #6b5fa3;               /* Misty periwinkle-violet accent */
+  --sky-soft: #eceaf8;
+  --emerald: #3a7d6c;
+  --emerald-soft: #e3f4ee;
 
   /* Illustrated Borders & Tactile Offset Shadows */
-  --border: #183236;
-  --border-soft: rgba(20, 40, 43, 0.14);
+  --border: #2c1d40;
+  --border-soft: rgba(38, 24, 56, 0.14);
   --shadow-offset: 6px 6px 0 var(--lilac);
   --shadow-offset-sm: 4px 4px 0 var(--lilac);
-  --shadow-offset-hover: 8px 8px 0 #eb9a97;
-  --shadow-btn: 4px 4px 0 #14282b;
-  --shadow-btn-hover: 2px 2px 0 #14282b;
-  --dot-color: rgba(30, 84, 91, 0.12);
+  --shadow-offset-hover: 8px 8px 0 #c6b0f0;
+  --shadow-btn: 4px 4px 0 #261838;
+  --shadow-btn-hover: 2px 2px 0 #261838;
+  --dot-color: rgba(100, 63, 168, 0.12);
   --signature-filter: none;
-  --code-bg: #132427;
-  --orb-opacity: 0.52;
+  --code-bg: #221633;
+  --orb-opacity: 0.48;
 
   /* Layout & Animation Tokens */
   --radius-sm: 12px;
@@ -62,39 +62,38 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---------- 2. MIDNIGHT PINE DARK THEME (OPTIONAL TOGGLE) ---------- */
-/* Deep forest-teal silhouette night paired with warm sunset-coral highlights */
+/* ---------- 2. TWILIGHT PLUM DARK THEME (OPTIONAL TOGGLE) ---------- */
 [data-theme="dark"] {
-  --bg: #0f1c1e;
-  --bg-alt: #16292c;
-  --bg-card: #182c30;
-  --bg-card-hover: #1e353a;
-  --bg-glass: rgba(22, 41, 44, 0.88);
-  --ink: #fcece9;
-  --text: #fcece9;
-  --text-secondary: #c9d9da;
-  --text-muted: #8ea8aa;
-  --purple: #f08e8b;            /* Sunset coral accent in dark mode */
-  --purple-deep: #d97371;
-  --purple-soft: rgba(240, 142, 139, 0.16);
-  --lilac: #2f575c;             /* Deep teal offset shadow in dark mode */
-  --cream-chip: rgba(240, 142, 139, 0.16);
-  --swift: #f6b0ab;
-  --sky: #7ec2c4;
-  --sky-soft: rgba(126, 194, 196, 0.14);
-  --emerald: #6fd3b8;
-  --emerald-soft: rgba(111, 211, 184, 0.14);
-  --border: #3a6368;
-  --border-soft: rgba(252, 236, 233, 0.14);
-  --shadow-offset: 6px 6px 0 #091112;
-  --shadow-offset-sm: 4px 4px 0 #091112;
-  --shadow-offset-hover: 8px 8px 0 #2f575c;
-  --shadow-btn: 4px 4px 0 #091112;
-  --shadow-btn-hover: 2px 2px 0 #091112;
-  --dot-color: rgba(180, 202, 201, 0.08);
+  --bg: #181124;
+  --bg-alt: #221833;
+  --bg-card: #241a36;
+  --bg-card-hover: #2c2042;
+  --bg-glass: rgba(34, 24, 51, 0.88);
+  --ink: #faf4ea;
+  --text: #faf4ea;
+  --text-secondary: #d5c9e8;
+  --text-muted: #9e8eb8;
+  --purple: #bda4f8;
+  --purple-deep: #9f82ec;
+  --purple-soft: rgba(189, 164, 248, 0.16);
+  --lilac: #47336b;
+  --cream-chip: rgba(247, 224, 192, 0.14);
+  --swift: #e3a7c8;
+  --sky: #b4b0ea;
+  --sky-soft: rgba(180, 176, 234, 0.14);
+  --emerald: #7bd8bb;
+  --emerald-soft: rgba(123, 216, 187, 0.14);
+  --border: #553f7a;
+  --border-soft: rgba(250, 244, 234, 0.14);
+  --shadow-offset: 6px 6px 0 #0e0917;
+  --shadow-offset-sm: 4px 4px 0 #0e0917;
+  --shadow-offset-hover: 8px 8px 0 #47336b;
+  --shadow-btn: 4px 4px 0 #0e0917;
+  --shadow-btn-hover: 2px 2px 0 #0e0917;
+  --dot-color: rgba(216, 199, 246, 0.08);
   --signature-filter: invert(1) sepia(0.14) saturate(0.35) brightness(1.06);
-  --code-bg: #0c1618;
-  --orb-opacity: 0.22;
+  --code-bg: #130d1d;
+  --orb-opacity: 0.24;
 }
 
 /* ---------- 3. BASE RESET, TYPOGRAPHY & ARABIC RTL ---------- */
@@ -181,11 +180,11 @@ button {
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(242, 141, 139, 0.24) 0%, rgba(249, 198, 194, 0.14) 38%, rgba(253, 242, 240, 0) 78%);
+  background: linear-gradient(180deg, rgba(216, 199, 246, 0.34) 0%, rgba(243, 234, 248, 0.22) 40%, rgba(251, 247, 240, 0) 80%);
 }
 
 [data-theme="dark"] .ambient-bg {
-  background: linear-gradient(180deg, rgba(242, 141, 139, 0.1) 0%, rgba(31, 78, 84, 0.22) 45%, transparent 82%);
+  background: linear-gradient(180deg, rgba(118, 86, 178, 0.22) 0%, rgba(44, 30, 68, 0.18) 45%, transparent 82%);
 }
 
 .ambient-dots {
@@ -207,7 +206,7 @@ button {
   height: 520px;
   top: -190px;
   inset-inline-end: -100px;
-  background: #f59c99;
+  background: #d8c7f6;
 }
 
 .orb-2 {
@@ -215,7 +214,7 @@ button {
   height: 460px;
   top: 34%;
   inset-inline-start: -150px;
-  background: #a4bebe;
+  background: #f5e6d3;
 }
 
 .orb-3 {
@@ -223,7 +222,7 @@ button {
   height: 480px;
   bottom: -160px;
   inset-inline-end: 16%;
-  background: #fac7c3;
+  background: #e5d8fb;
 }
 
 /* ---------- 5. FLOATING LANGUAGE & THEME CONTROLS ---------- */
@@ -343,14 +342,14 @@ button {
   background: var(--purple-deep);
 }
 
-/* Keep crisp high contrast on primary buttons in Midnight Pine dark mode */
+/* Keep crisp high contrast on primary buttons in Twilight Plum dark mode */
 [data-theme="dark"] .btn-primary {
-  background: #d96d6b;
+  background: #7750cf;
   color: #ffffff;
 }
 
 [data-theme="dark"] .btn-primary:hover {
-  background: #c55856;
+  background: #633db8;
 }
 
 .btn-secondary {
@@ -513,9 +512,9 @@ html[lang="ar"] .hero-title {
   border: 1.5px solid var(--border);
 }
 
-.dot-peach { background: #f28d8b; }
-.dot-lilac { background: #9db6b6; }
-.dot-purple { background: #1f545b; }
+.dot-peach { background: #f2e2ce; }
+.dot-lilac { background: #d8c7f6; }
+.dot-purple { background: #643fa8; }
 
 .window-tabs {
   display: inline-flex;
@@ -560,10 +559,10 @@ html[lang="ar"] .hero-title {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Full-bleed scenic frame for the coral sunset & forest teal trees artwork */
+/* Full-bleed scenic frame for the painterly white, cream & purple landscape artwork */
 .hero-art-stage {
   border-radius: var(--radius-md);
-  background: #f39693;
+  background: #dfd4f2;
   border: 1.5px solid var(--border);
   overflow: hidden;
   padding: 0;
@@ -719,20 +718,21 @@ html[lang="ar"] .section-title {
   display: grid;
   place-items: center;
   border-radius: var(--radius-md);
-  background: #ffffff;
-  padding: 12px;
-  border: 1.5px solid var(--border-soft);
+  background: #efe8fb;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  overflow: hidden;
 }
 
 .story-art-img {
   width: 100%;
-  max-width: 300px;
   height: auto;
-  transition: transform 0.35s var(--ease);
+  display: block;
+  transition: transform 0.45s var(--ease);
 }
 
 .bento-story:hover .story-art-img {
-  transform: translateY(-4px) rotate(-1deg);
+  transform: scale(1.03);
 }
 
 .card-kicker {
@@ -782,7 +782,7 @@ html[lang="ar"] .section-title {
 }
 
 .purple-bg { background: var(--purple-soft); color: var(--purple-deep); }
-.lilac-bg { background: var(--lilac); color: #14282b; }
+.lilac-bg { background: var(--lilac); color: #261838; }
 .cream-bg { background: var(--cream-chip); color: var(--swift); }
 .sky-bg { background: var(--sky-soft); color: var(--sky); }
 
