@@ -47,7 +47,7 @@
   </script>
 
   <!-- Main illustration stylesheet (version query busts browser cache after updates) -->
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <!-- Accessibility skip link for keyboard navigation -->
@@ -61,75 +61,30 @@
     <div class="ambient-dots"></div>
   </div>
 
-  <!-- Fixed pill navigation bar with illustrated border and offset shadow -->
-  <header class="site-header" id="site-header">
-    <nav class="nav-pill" aria-label="Primary navigation">
-      <!-- Brand icon and name -->
-      <a href="#top" class="brand" aria-label="Kahlaoui Bashir — Home">
-        <span class="brand-mark" aria-hidden="true">
-          <img src="favicon/favicon-32x32.png" alt="" id="brand-icon" width="22" height="22">
-        </span>
-        <span class="brand-name" data-i18n="brandShort">Kahlaoui Bashir</span>
-      </a>
+  <!-- Minimal floating controls: keeps only Language (EN/AR) and Dark/Light theme buttons -->
+  <div class="floating-controls" role="region" aria-label="Display controls">
+    <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
+      <span class="lang-label">AR</span>
+    </button>
 
-      <!-- Desktop section links (active state updates on scroll) -->
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
-        <li><a href="#work" class="nav-link" data-i18n="navWork">Work</a></li>
-        <li><a href="#toolkit" class="nav-link" data-i18n="navToolkit">Toolkit</a></li>
-        <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
-      </ul>
-
-      <!-- Utility buttons: EN/AR toggle, Cream/Plum theme toggle, and mobile menu toggle -->
-      <div class="nav-controls">
-        <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
-          <span class="lang-label">AR</span>
-        </button>
-
-        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to plum dark theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <button type="button" class="control-btn icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="8" x2="20" y2="8"></line>
-            <line x1="4" y1="16" x2="20" y2="16"></line>
-          </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Collapsible mobile dropdown menu -->
-    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-      <a href="#about" class="mobile-link" data-i18n="navAbout">About</a>
-      <a href="#work" class="mobile-link" data-i18n="navWork">Work</a>
-      <a href="#toolkit" class="mobile-link" data-i18n="navToolkit">Toolkit</a>
-      <a href="#contact" class="mobile-link" data-i18n="navContact">Contact</a>
-    </div>
-  </header>
+    <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to plum dark theme" title="Toggle theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+      </svg>
+    </button>
+  </div>
 
   <main id="main">
     <!-- ==================== HERO SECTION ==================== -->
     <!-- Intro copy on the left, bespoke cream/purple desk illustration showcase window on the right -->
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <!-- Left column: status badge, handwritten signature, headline, CTAs, and social links -->
+        <!-- Left column: handwritten signature, headline, CTAs, and social links -->
         <div class="hero-copy reveal">
-          <div class="status-badge">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-i18n="heroBadge">Algeria · iOS, iPadOS &amp; macOS Developer</span>
-          </div>
-
           <!-- Handwritten signature mark -->
           <div class="signature-wrap" aria-label="Kahlaoui Bashir">
             <img src="assets/logo-signature.png" alt="Kahlaoui Bashir signature wordmark" class="signature-img">
@@ -608,6 +563,6 @@
   </footer>
 
   <!-- Portfolio interactions, bilingual EN/AR switching, and theme persistence -->
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

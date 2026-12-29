@@ -221,180 +221,59 @@ button {
   background: #e5d8ff;
 }
 
-/* ---------- 5. FLOATING PILL NAVIGATION BAR ---------- */
-/* Illustrated header bar with crisp ink border and soft lilac offset shadow */
-.site-header {
+/* ---------- 5. FLOATING LANGUAGE & THEME CONTROLS ---------- */
+/* Minimal corner buttons for EN/AR switching and Cream/Plum theme toggling */
+.floating-controls {
   position: fixed;
-  top: 16px;
-  left: 0;
-  right: 0;
+  top: 20px;
+  inset-inline-end: 20px;
   z-index: 100;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding-inline: 16px;
-}
-
-.nav-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  width: min(100%, 840px);
-  padding: 8px 10px 8px 14px;
-  border-radius: 999px;
-  background: var(--bg-glass);
-  border: 2px solid var(--border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: var(--shadow-offset-sm);
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease);
-}
-
-html[dir="rtl"] .nav-pill {
-  padding: 8px 14px 8px 10px;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-weight: 800;
-  font-size: 0.94rem;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #ffffff;
-  border: 1.5px solid var(--border);
-  overflow: hidden;
-  flex-shrink: 0;
-}
-
-.brand-mark img {
-  width: 20px;
-  height: 20px;
-  object-fit: contain;
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.nav-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--purple-deep);
-  background: var(--purple-soft);
-}
-
-[data-theme="dark"] .nav-link:hover,
-[data-theme="dark"] .nav-link.active {
-  color: var(--ink);
-}
-
-.nav-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .control-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 34px;
+  height: 40px;
   border-radius: 999px;
-  border: 1.5px solid var(--border);
-  background: var(--bg-card);
+  border: 2px solid var(--border);
+  background: var(--bg-glass);
   color: var(--text);
-  transition: all 0.2s var(--ease);
+  box-shadow: 3px 3px 0 var(--lilac);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.18s var(--ease), background-color 0.2s ease, box-shadow 0.18s var(--ease);
 }
 
 .control-btn:hover {
   background: var(--purple-soft);
   color: var(--purple-deep);
-  transform: translateY(-1px);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--lilac);
+}
+
+[data-theme="dark"] .control-btn:hover {
+  color: var(--ink);
 }
 
 .lang-btn {
-  padding-inline: 12px;
+  padding-inline: 14px;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .icon-btn {
-  width: 34px;
+  width: 40px;
   padding: 0;
 }
 
 [data-theme="light"] .icon-sun,
 [data-theme="dark"] .icon-moon {
   display: none;
-}
-
-.menu-btn {
-  display: none;
-}
-
-.menu-btn .icon-close,
-.menu-btn[aria-expanded="true"] .icon-menu {
-  display: none;
-}
-
-.menu-btn[aria-expanded="true"] .icon-close {
-  display: block;
-}
-
-.mobile-menu {
-  display: none;
-  flex-direction: column;
-  gap: 4px;
-  width: min(100%, 420px);
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 2px solid var(--border);
-  box-shadow: var(--shadow-offset-sm);
-}
-
-.mobile-menu.open {
-  display: flex;
-}
-
-.mobile-link {
-  padding: 11px 14px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.mobile-link:hover {
-  background: var(--purple-soft);
-  color: var(--purple);
 }
 
 /* ---------- 6. ACCENT TEXT, HAND-DRAWN UNDERLINE & STICKER BUTTONS ---------- */
@@ -484,7 +363,7 @@ html[dir="rtl"] .dir-arrow {
 
 /* ---------- 7. HERO SECTION ---------- */
 .hero {
-  padding-top: clamp(118px, 15vh, 160px);
+  padding-top: clamp(88px, 12vh, 132px);
   padding-bottom: clamp(56px, 8vw, 96px);
 }
 
@@ -493,35 +372,6 @@ html[dir="rtl"] .dir-arrow {
   grid-template-columns: 1.02fr 0.98fr;
   align-items: center;
   gap: clamp(36px, 5vw, 64px);
-}
-
-.status-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--bg-card);
-  border: 1.5px solid var(--border);
-  box-shadow: 3px 3px 0 var(--lilac);
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 22px;
-}
-
-.status-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--purple);
-  box-shadow: 0 0 0 4px var(--purple-soft);
-  animation: pulse 2.6s infinite ease-in-out;
-}
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px var(--purple-soft); }
-  50% { box-shadow: 0 0 0 7px rgba(110, 68, 214, 0.08); }
 }
 
 .signature-wrap {
@@ -1316,7 +1166,7 @@ html[lang="ar"] .contact-title {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .status-dot, .doodle-sparkle { animation: none !important; }
+  .doodle-sparkle { animation: none !important; }
 }
 
 /* ---------- 16. RESPONSIVE BREAKPOINTS ---------- */
@@ -1332,8 +1182,10 @@ html[lang="ar"] .contact-title {
 }
 
 @media (max-width: 720px) {
-  .nav-links { display: none; }
-  .menu-btn { display: inline-flex; }
+  .floating-controls {
+    top: 14px;
+    inset-inline-end: 14px;
+  }
 
   .bento-grid,
   .project-grid,

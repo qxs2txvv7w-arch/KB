@@ -10,12 +10,6 @@
     en: {
       pageTitle: 'Kahlaoui Bashir — Apple Platform Developer & English Educator',
       skipLink: 'Skip to main content',
-      brandShort: 'Kahlaoui Bashir',
-      navAbout: 'About',
-      navWork: 'Work',
-      navToolkit: 'Toolkit',
-      navContact: 'Contact',
-      heroBadge: 'Algeria · iOS, iPadOS & macOS Developer',
       heroTitle: 'Crafting thoughtful <span class="text-purple underline-doodle">Swift</span> apps &amp; teaching <span class="text-swift">English</span>.',
       heroSubtitle: 'I design and build clean native experiences for iPhone, iPad, and Mac — combining software craft, curiosity for new tools, and a love for helping others learn and grow.',
       heroCtaWork: 'Explore Work',
@@ -77,12 +71,6 @@
     ar: {
       pageTitle: 'كحلاوي بشير — مطوّر تطبيقات Apple ومعلم لغة إنجليزية',
       skipLink: 'الانتقال إلى المحتوى الرئيسي',
-      brandShort: 'كحلاوي بشير',
-      navAbout: 'نبذة عني',
-      navWork: 'أعمالي',
-      navToolkit: 'أدواتي',
-      navContact: 'تواصل',
-      heroBadge: 'الجزائر · مطوّر iOS و iPadOS و macOS',
       heroTitle: 'أصمم تطبيقات <span class="text-purple underline-doodle">Swift</span> بعناية وأعلّم <span class="text-swift">الإنجليزية</span> بشغف.',
       heroSubtitle: 'أبني تجارب أصلية أنيقة لأجهزة iPhone و iPad و Mac، أجمع فيها بين إتقان البرمجة والفضول لتعلّم الأدوات الجديدة وحبّ مشاركة المعرفة ومساعدة الآخرين على التطور.',
       heroCtaWork: 'استعرض أعمالي',
@@ -215,28 +203,7 @@
     });
   }
 
-  /* ---------- 4. MOBILE NAVIGATION MENU ---------- */
-  const menuBtn = document.getElementById('menu-toggle');
-  const mobileMenu = document.getElementById('mobile-menu');
-  if (menuBtn && mobileMenu) {
-    const closeMenu = () => {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenu.classList.remove('open');
-      mobileMenu.setAttribute('aria-hidden', 'true');
-    };
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      mobileMenu.classList.toggle('open', !open);
-      mobileMenu.setAttribute('aria-hidden', String(open));
-    });
-    mobileMenu.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
-    });
-  }
-
-  /* ---------- 5. HERO STUDIO WINDOW TABS ---------- */
+  /* ---------- 4. HERO STUDIO WINDOW TABS ---------- */
   /* Switches between the Studio illustration and Profile.swift code snippet */
   const tabs = document.querySelectorAll('.window-tab');
   const panels = document.querySelectorAll('.tab-panel');
@@ -256,7 +223,7 @@
     });
   });
 
-  /* ---------- 6. COPY EMAIL TO CLIPBOARD ---------- */
+  /* ---------- 5. COPY EMAIL TO CLIPBOARD ---------- */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   let copyTimer = null;
@@ -286,7 +253,7 @@
     });
   }
 
-  /* ---------- 7. SCROLL REVEAL ANIMATIONS ---------- */
+  /* ---------- 6. SCROLL REVEAL ANIMATIONS ---------- */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -303,25 +270,5 @@
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('in-view'));
-  }
-
-  /* ---------- 8. ACTIVE NAV LINK SCROLL-SPY ---------- */
-  const sections = document.querySelectorAll('main section[id]');
-  const navLinks = document.querySelectorAll('.nav-link');
-  if ('IntersectionObserver' in window && sections.length && navLinks.length) {
-    const spy = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = entry.target.getAttribute('id');
-            navLinks.forEach((link) => {
-              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-            });
-          }
-        });
-      },
-      { rootMargin: '-40% 0px -50% 0px' }
-    );
-    sections.forEach((s) => spy.observe(s));
   }
 })();
