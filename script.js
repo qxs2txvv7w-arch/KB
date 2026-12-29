@@ -1,5 +1,6 @@
 /* ==========================================================================
    Kahlaoui Bashir — Portfolio Interactions, Theme & Bilingual (EN/AR) i18n
+   Default Theme: White, Cream & Purple Illustration ("light")
    ========================================================================== */
 
 (() => {
@@ -15,16 +16,17 @@
       navToolkit: 'Toolkit',
       navContact: 'Contact',
       heroBadge: 'Algeria · iOS, iPadOS & macOS Developer',
-      heroTitle: 'Crafting thoughtful <span class="text-swift">Swift</span> apps &amp; teaching <span class="text-sky">English</span>.',
+      heroTitle: 'Crafting thoughtful <span class="text-purple underline-doodle">Swift</span> apps &amp; teaching <span class="text-swift">English</span>.',
       heroSubtitle: 'I design and build clean native experiences for iPhone, iPad, and Mac — combining software craft, curiosity for new tools, and a love for helping others learn and grow.',
       heroCtaWork: 'Explore Work',
       heroCtaContact: 'Get in Touch',
+      tabStudio: 'Studio',
       heroPreviewSub: '16-bit Bayer-dithered SwiftUI Weather',
       aboutEyebrow: 'ABOUT',
       aboutTitle: 'Where code meets clarity and curiosity.',
       storyKicker: 'My Story',
-      storyLead: 'Hello, I\'m Bashir. I\'m passionate about coding — especially with <span class="text-swift">Swift</span> — and excited to build apps for <strong>iOS, iPadOS, and macOS</strong> that feel crisp, warm, and genuinely useful.',
-      storyBody: 'Technology has always fascinated me, keeping me constantly learning and experimenting with new tools and ideas. Alongside programming, I also love <span class="text-sky">teaching English</span> — sharing knowledge, breaking down ideas clearly, and helping others grow. By uniting technology and education, I strive to build meaningful projects that inspire people around me.',
+      storyLead: 'Hello, I\'m Bashir. I\'m passionate about coding — especially with <span class="text-purple">Swift</span> — and excited to build apps for <strong>iOS, iPadOS, and macOS</strong> that feel crisp, warm, and genuinely useful.',
+      storyBody: 'Technology has always fascinated me, keeping me constantly learning and experimenting with new tools and ideas. Alongside programming, I also love <span class="text-swift">teaching English</span> — sharing knowledge, breaking down ideas clearly, and helping others grow. By uniting technology and education, I strive to build meaningful projects that inspire people around me.',
       appleCardTitle: 'Apple Platforms',
       appleCardDesc: 'Focused on native Swift & SwiftUI craft across iOS, iPadOS, and macOS — prioritizing responsive UI, smooth animations, and clean architecture.',
       eduCardTitle: 'English Education',
@@ -53,7 +55,7 @@
       statusLive: 'Live',
       statusExploring: 'In the Lab',
       kbSiteTitle: 'KB Personal Portfolio',
-      kbSiteDesc: 'A fast, responsive bilingual (English & Arabic RTL) personal website hosted on GitHub Pages — built with semantic HTML, modern CSS, dark/light themes, and my custom handwritten signature mark.',
+      kbSiteDesc: 'A fast, responsive bilingual (English & Arabic RTL) personal website hosted on GitHub Pages — designed with custom white, cream & purple illustrations and my handwritten signature mark.',
       viewSource: 'Source on GitHub',
       labTitle: 'iPadOS, macOS & Learning Tools',
       labDesc: 'Ongoing SwiftUI experiments, interactive prototypes in Figma, and visual icon studies in Affinity — exploring how thoughtful apps can make everyday workflows and English learning more enjoyable.',
@@ -99,16 +101,17 @@
       navToolkit: 'أدواتي',
       navContact: 'تواصل',
       heroBadge: 'الجزائر · مطوّر iOS و iPadOS و macOS',
-      heroTitle: 'أصمم تطبيقات <span class="text-swift">Swift</span> بعناية وأعلّم <span class="text-sky">الإنجليزية</span> بشغف.',
+      heroTitle: 'أصمم تطبيقات <span class="text-purple underline-doodle">Swift</span> بعناية وأعلّم <span class="text-swift">الإنجليزية</span> بشغف.',
       heroSubtitle: 'أبني تجارب أصلية أنيقة لأجهزة iPhone و iPad و Mac، أجمع فيها بين إتقان البرمجة والفضول لتعلّم الأدوات الجديدة وحبّ مشاركة المعرفة ومساعدة الآخرين على التطور.',
       heroCtaWork: 'استعرض أعمالي',
       heroCtaContact: 'تواصل معي',
+      tabStudio: 'الاستوديو',
       heroPreviewSub: 'تطبيق طقس بكسلي 16-بت مبني بـ SwiftUI',
       aboutEyebrow: 'نبذة عني',
       aboutTitle: 'حيث يلتقي الكود بالوضوح والفضول.',
       storyKicker: 'قصتي',
-      storyLead: 'مرحباً، أنا بشير. شغوف بالبرمجة — وخصوصاً بلغة <span class="text-swift">Swift</span> — ومتحمّس لبناء تطبيقات لـ <strong>iOS و iPadOS و macOS</strong> تجمع بين السلاسة والفائدة الحقيقية.',
-      storyBody: 'لطالما أثارت التكنولوجيا فضولي ودفعتني للتعلّم المستمر وتجربة أفكار وأدوات جديدة. وإلى جانب البرمجة، أستمتع بـ <span class="text-sky">تعليم اللغة الإنجليزية</span> ومشاركة المعرفة ومساعدة الآخرين على النمو. بالجمع بين التقنية والتعليم، أسعى لصناعة مشاريع هادفة تُلهم من حولي.',
+      storyLead: 'مرحباً، أنا بشير. شغوف بالبرمجة — وخصوصاً بلغة <span class="text-purple">Swift</span> — ومتحمّس لبناء تطبيقات لـ <strong>iOS و iPadOS و macOS</strong> تجمع بين السلاسة والفائدة الحقيقية.',
+      storyBody: 'لطالما أثارت التكنولوجيا فضولي ودفعتني للتعلّم المستمر وتجربة أفكار وأدوات جديدة. وإلى جانب البرمجة، أستمتع بـ <span class="text-swift">تعليم اللغة الإنجليزية</span> ومشاركة المعرفة ومساعدة الآخرين على النمو. بالجمع بين التقنية والتعليم، أسعى لصناعة مشاريع هادفة تُلهم من حولي.',
       appleCardTitle: 'منصات Apple',
       appleCardDesc: 'تركيز على بناء تطبيقات أصلية باستخدام Swift و SwiftUI لأجهزة iOS و iPadOS و macOS مع عناية خاصة بالواجهات والرسوم المتحركة والأداء.',
       eduCardTitle: 'تعليم الإنجليزية',
@@ -137,7 +140,7 @@
       statusLive: 'مباشر',
       statusExploring: 'في المختبر',
       kbSiteTitle: 'موقع كحلاوي بشير الشخصي',
-      kbSiteDesc: 'موقع شخصي سريع ومتجاوب ثنائي اللغة (العربية RTL والإنجليزية) مستضاف على GitHub Pages، يدعم الوضع الداكن والفاتح ويحمل توقيعي الخاص.',
+      kbSiteDesc: 'موقع شخصي سريع ومتجاوب ثنائي اللغة (العربية RTL والإنجليزية) مستضاف على GitHub Pages، مصمم برسومات توضيحية بالأبيض والكريمي والبنفسجي مع توقيعي الخاص.',
       viewSource: 'الكود على GitHub',
       labTitle: 'تجارب iPadOS و macOS وأدوات التعلّم',
       labDesc: 'تجارب مستمرة بـ SwiftUI، ونماذج تفاعلية في Figma، وتصاميم أيقونات في Affinity لاستكشاف طرق جعل التطبيقات اليومية وتعلّم الإنجليزية أكثر متعة.',
@@ -177,7 +180,6 @@
   };
 
   /* ---------- 2. DOM REFERENCES ---------- */
-  /* Caches elements used for theme, language, and favicon swapping */
   const root = document.documentElement;
   const themeBtn = document.getElementById('theme-toggle');
   const langBtn = document.getElementById('lang-toggle');
@@ -188,44 +190,40 @@
   const favIco = document.getElementById('favicon-ico');
 
   /* ---------- 3. THEME & LANGUAGE HELPERS ---------- */
-  /* Updates data-theme, browser address bar theme color, and saves choice in localStorage */
+  /* Updates data-theme (cream light / plum dark), meta theme-color, and persists under kb-theme-v2 */
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#0b0c10' : '#f7f5fa');
+    if (metaTheme) metaTheme.setAttribute('content', theme === 'dark' ? '#1a1326' : '#f9f5ec');
     if (themeBtn) {
-      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+      themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to cream illustration theme' : 'Switch to plum dark theme');
     }
-    try { localStorage.setItem('kb-theme', theme); } catch (e) {}
+    try { localStorage.setItem('kb-theme-v2', theme); } catch (e) {}
   }
 
-  /* Switches language (EN/AR), text direction (LTR/RTL), page copy, title, and favicon set */
+  /* Switches language (EN/AR), direction (LTR/RTL), translated copy, and favicon set */
   function applyLang(lang) {
     const dict = translations[lang] || translations.en;
     root.setAttribute('lang', lang);
     root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
     document.title = dict.pageTitle;
 
-    // Replace plain text content for elements with data-i18n
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       if (dict[key] !== undefined) el.textContent = dict[key];
     });
 
-    // Replace formatted HTML content (keeping colored accent spans) for elements with data-i18n-html
     document.querySelectorAll('[data-i18n-html]').forEach((el) => {
       const key = el.getAttribute('data-i18n-html');
       if (dict[key] !== undefined) el.innerHTML = dict[key];
     });
 
-    // Update the language toggle button label to show the opposite language code
     if (langBtn) {
       const label = langBtn.querySelector('.lang-label');
       if (label) label.textContent = lang === 'ar' ? 'EN' : 'AR';
       langBtn.setAttribute('aria-label', lang === 'ar' ? 'Switch language to English' : 'Switch language to Arabic');
     }
 
-    // Swap favicon and brand mark between English 'B' and Arabic 'ب'
     const favDir = lang === 'ar' ? 'arabic-favicon' : 'favicon';
     if (brandIcon) brandIcon.src = `${favDir}/favicon-32x32.png`;
     if (favApple) favApple.href = `${favDir}/apple-touch-icon.png`;
@@ -236,13 +234,12 @@
     try { localStorage.setItem('kb-lang', lang); } catch (e) {}
   }
 
-  // Apply saved theme and language on startup and wire up toggle button clicks
-  applyTheme(root.getAttribute('data-theme') || 'dark');
+  applyTheme(root.getAttribute('data-theme') || 'light');
   applyLang(root.getAttribute('lang') === 'ar' ? 'ar' : 'en');
 
   if (themeBtn) {
     themeBtn.addEventListener('click', () => {
-      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
       applyTheme(next);
     });
   }
@@ -255,7 +252,6 @@
   }
 
   /* ---------- 4. MOBILE NAVIGATION MENU ---------- */
-  /* Toggles dropdown menu on small screens and closes it on link click or Escape key */
   const menuBtn = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   if (menuBtn && mobileMenu) {
@@ -277,7 +273,7 @@
   }
 
   /* ---------- 5. HERO STUDIO WINDOW TABS ---------- */
-  /* Switches between the Profile.swift code snippet tab and the PixelSky mini preview tab */
+  /* Switches between Studio illustration, Profile.swift code, and mini PixelSky preview */
   const tabs = document.querySelectorAll('.window-tab');
   const panels = document.querySelectorAll('.tab-panel');
   tabs.forEach((tab) => {
@@ -297,7 +293,6 @@
   });
 
   /* ---------- 6. HERO MINI PIXELSKY MOOD SWITCHER ---------- */
-  /* Changes the mini preview card's sky gradient (sunny / golden / night / rain) and label */
   const miniCard = document.getElementById('mini-sky-card');
   const miniLabel = document.getElementById('mini-sky-label');
   document.querySelectorAll('.sky-chip').forEach((chip) => {
@@ -310,7 +305,6 @@
   });
 
   /* ---------- 7. FEATURED PIXELSKY MOOD SWITCHER ---------- */
-  /* Updates the large PixelSky showcase backdrop, stars/rain layers, and caption text */
   const featuredCard = document.getElementById('pixelsky-card');
   const featuredLabel = document.getElementById('featured-mood-label');
   document.querySelectorAll('.mood-btn').forEach((btn) => {
@@ -323,7 +317,6 @@
   });
 
   /* ---------- 8. PIXELSKY ARCHITECTURE MODAL ---------- */
-  /* Opens/closes the project structure modal, locks background scroll, and restores keyboard focus */
   const modal = document.getElementById('pixelsky-modal');
   const openModalBtn = document.getElementById('open-pixelsky-modal');
   const closeModalBtn = document.getElementById('close-pixelsky-modal');
@@ -356,7 +349,6 @@
   });
 
   /* ---------- 9. COPY EMAIL TO CLIPBOARD ---------- */
-  /* Copies email using Clipboard API (with textarea fallback) and shows temporary checkmark feedback */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   let copyTimer = null;
@@ -387,7 +379,6 @@
   }
 
   /* ---------- 10. SCROLL REVEAL ANIMATIONS ---------- */
-  /* Uses IntersectionObserver to fade elements in once they enter the viewport */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -407,7 +398,6 @@
   }
 
   /* ---------- 11. ACTIVE NAV LINK SCROLL-SPY ---------- */
-  /* Highlights the matching link in the floating navigation bar as the user scrolls through sections */
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   if ('IntersectionObserver' in window && sections.length && navLinks.length) {

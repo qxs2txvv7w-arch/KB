@@ -1,37 +1,37 @@
 <!DOCTYPE html>
-<!-- Set default language to English (LTR) and default theme to Dark mode -->
-<html lang="en" dir="ltr" data-theme="dark">
+<!-- Default language: English (LTR), default theme: White, Cream & Purple Illustration ("light") -->
+<html lang="en" dir="ltr" data-theme="light">
 <head>
-  <!-- Basic page metadata, SEO description, and mobile viewport settings -->
+  <!-- Basic metadata, SEO description, and mobile viewport -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Kahlaoui Bashir — Apple Platform Developer &amp; English Educator</title>
   <meta name="description" content="Personal portfolio of Kahlaoui Bashir — Swift & SwiftUI developer building apps for iOS, iPadOS, and macOS, and English educator based in Algeria.">
   <meta name="author" content="Kahlaoui Bashir">
 
-  <!-- Open Graph metadata for nicer link previews when shared on social media -->
+  <!-- Open Graph metadata for social sharing previews -->
   <meta property="og:title" content="Kahlaoui Bashir — Apple Platform Developer & English Educator">
   <meta property="og:description" content="Crafting thoughtful apps for iOS, iPadOS, and macOS with Swift, alongside teaching English and sharing knowledge.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://qxs2txvv7w-arch.github.io/KB/">
-  <meta name="theme-color" content="#0b0c10">
+  <meta name="theme-color" content="#f9f5ec">
 
-  <!-- Favicons (IDs allow script.js to swap between English 'B' and Arabic 'ب' icons) -->
+  <!-- Favicons (IDs let script.js swap between English 'B' and Arabic 'ب' icons) -->
   <link id="favicon-apple" rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
   <link id="favicon-32" rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
   <link id="favicon-16" rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
   <link id="favicon-ico" rel="shortcut icon" href="favicon/favicon.ico">
 
-  <!-- Google Fonts: Plus Jakarta Sans (UI), JetBrains Mono (code/labels), IBM Plex Sans Arabic & Marhey (Arabic RTL) -->
+  <!-- Google Fonts: Plus Jakarta Sans (clean UI), Fraunces (warm editorial display), JetBrains Mono (code/labels), Arabic fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Marhey:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marhey:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Early inline script: restores saved theme and language (?lang=ar or localStorage) before first paint to prevent flashing -->
+  <!-- Early inline script: restores saved theme (v2 defaults to cream light) and language before first paint -->
   <script>
     (function () {
       try {
-        const savedTheme = localStorage.getItem('kb-theme');
+        const savedTheme = localStorage.getItem('kb-theme-v2');
         if (savedTheme === 'light' || savedTheme === 'dark') {
           document.documentElement.setAttribute('data-theme', savedTheme);
         }
@@ -46,25 +46,25 @@
     })();
   </script>
 
-  <!-- Main stylesheet containing layout, themes, animations, and responsive rules -->
+  <!-- Main illustration stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <!-- Accessibility skip link so keyboard users can jump straight past the navigation bar -->
+  <!-- Accessibility skip link for keyboard navigation -->
   <a href="#main" class="skip-link" data-i18n="skipLink">Skip to main content</a>
 
-  <!-- Decorative ambient background: blurred color orbs and a subtle fading grid overlay -->
+  <!-- Decorative sketchbook background: subtle cream dots and soft lavender/peach pastel blobs -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
     <div class="ambient-orb orb-3"></div>
-    <div class="ambient-grid"></div>
+    <div class="ambient-dots"></div>
   </div>
 
-  <!-- Fixed floating pill navigation bar with brand mark, section links, language & theme toggles -->
+  <!-- Fixed pill navigation bar with illustrated border and offset shadow -->
   <header class="site-header" id="site-header">
     <nav class="nav-pill" aria-label="Primary navigation">
-      <!-- Brand icon and name link back to the top of the page -->
+      <!-- Brand icon and name -->
       <a href="#top" class="brand" aria-label="Kahlaoui Bashir — Home">
         <span class="brand-mark" aria-hidden="true">
           <img src="favicon/favicon-32x32.png" alt="" id="brand-icon" width="22" height="22">
@@ -72,7 +72,7 @@
         <span class="brand-name" data-i18n="brandShort">Kahlaoui Bashir</span>
       </a>
 
-      <!-- Desktop navigation links (automatically highlighted on scroll by script.js) -->
+      <!-- Desktop section links (active state updates on scroll) -->
       <ul class="nav-links" id="nav-links">
         <li><a href="#about" class="nav-link" data-i18n="navAbout">About</a></li>
         <li><a href="#work" class="nav-link" data-i18n="navWork">Work</a></li>
@@ -80,31 +80,28 @@
         <li><a href="#contact" class="nav-link" data-i18n="navContact">Contact</a></li>
       </ul>
 
-      <!-- Utility controls: EN/AR switcher, Dark/Light theme switcher, and mobile menu button -->
+      <!-- Utility buttons: EN/AR toggle, Cream/Plum theme toggle, and mobile menu toggle -->
       <div class="nav-controls">
-        <!-- Toggles between English (LTR) and Arabic (RTL) -->
         <button type="button" class="control-btn lang-btn" id="lang-toggle" aria-label="Switch language to Arabic" title="Switch language">
           <span class="lang-label">AR</span>
         </button>
 
-        <!-- Toggles between Dark and Light color themes -->
-        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to light theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" class="control-btn icon-btn" id="theme-toggle" aria-label="Switch to plum dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
           </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
 
-        <!-- Hamburger / close button shown only on small screens -->
         <button type="button" class="control-btn icon-btn menu-btn" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="4" y1="8" x2="20" y2="8"></line>
             <line x1="4" y1="16" x2="20" y2="16"></line>
           </svg>
-          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="6" y1="6" x2="18" y2="18"></line>
             <line x1="18" y1="6" x2="6" y2="18"></line>
           </svg>
@@ -123,37 +120,35 @@
 
   <main id="main">
     <!-- ==================== HERO SECTION ==================== -->
-    <!-- Introduces Kahlaoui Bashir with signature logo, headline, CTAs, social icons, and an interactive showcase window -->
+    <!-- Intro copy on the left, bespoke cream/purple desk illustration showcase window on the right -->
     <section class="hero" id="top">
       <div class="container hero-grid">
-        <!-- Left column: intro badge, handwritten signature, headline, buttons, and social links -->
+        <!-- Left column: status badge, handwritten signature, headline, CTAs, and social links -->
         <div class="hero-copy reveal">
-          <!-- Location and role status pill with animated green dot -->
           <div class="status-badge">
             <span class="status-dot" aria-hidden="true"></span>
             <span data-i18n="heroBadge">Algeria · iOS, iPadOS &amp; macOS Developer</span>
           </div>
 
-          <!-- Handwritten signature logo (automatically inverted to white in dark mode via CSS) -->
+          <!-- Handwritten signature mark -->
           <div class="signature-wrap" aria-label="Kahlaoui Bashir">
             <img src="assets/logo-signature.png" alt="Kahlaoui Bashir signature wordmark" class="signature-img">
           </div>
 
-          <!-- Main hero headline (uses data-i18n-html to preserve colored accent spans during translation) -->
+          <!-- Editorial serif headline with hand-drawn purple underline accent -->
           <h1 class="hero-title" data-i18n-html="heroTitle">
-            Crafting thoughtful <span class="text-swift">Swift</span> apps &amp; teaching <span class="text-sky">English</span>.
+            Crafting thoughtful <span class="text-purple underline-doodle">Swift</span> apps &amp; teaching <span class="text-swift">English</span>.
           </h1>
 
-          <!-- Short introduction paragraph -->
           <p class="hero-subtitle" data-i18n="heroSubtitle">
             I design and build clean native experiences for iPhone, iPad, and Mac — combining software craft, curiosity for new tools, and a love for helping others learn and grow.
           </p>
 
-          <!-- Primary and secondary call-to-action buttons -->
+          <!-- Primary & secondary sticker-style buttons -->
           <div class="hero-actions">
             <a href="#work" class="btn btn-primary">
               <span data-i18n="heroCtaWork">Explore Work</span>
-              <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 12h14"></path>
                 <path d="m12 5 7 7-7 7"></path>
               </svg>
@@ -163,7 +158,7 @@
             </a>
           </div>
 
-          <!-- Compact row of social profile icon buttons (GitHub, X, LinkedIn, Email) -->
+          <!-- Social profile icon buttons -->
           <div class="hero-socials" aria-label="Social links">
             <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
               <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
@@ -181,7 +176,7 @@
               </svg>
             </a>
             <a href="mailto:bachirkahlaoui@icloud.com" class="social-icon" aria-label="Email Kahlaoui Bashir">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
@@ -189,20 +184,30 @@
           </div>
         </div>
 
-        <!-- Right column: interactive macOS-style window switching between a Swift profile snippet and a live PixelSky mini preview -->
+        <!-- Right column: illustrated studio window defaulting to the custom desk illustration -->
         <div class="hero-visual reveal" style="--delay: 120ms">
-          <div class="studio-window" role="region" aria-label="Interactive developer showcase">
-            <!-- Window title bar with decorative traffic-light dots and tab buttons -->
+          <!-- Floating decorative four-point sparkle doodles -->
+          <svg class="doodle-sparkle sp-1" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
+            <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="#d8c7ff" stroke="#241a33" stroke-width="1.8" stroke-linejoin="round"></path>
+          </svg>
+          <svg class="doodle-sparkle sp-2" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#fde3c4" stroke="#241a33" stroke-width="1.6" stroke-linejoin="round"></path>
+          </svg>
+
+          <div class="studio-window" role="region" aria-label="Interactive illustrated studio showcase">
+            <!-- Window top bar with decorative dots and three interactive tabs -->
             <div class="window-chrome">
               <div class="window-dots" aria-hidden="true">
-                <span class="dot dot-red"></span>
-                <span class="dot dot-yellow"></span>
-                <span class="dot dot-green"></span>
+                <span class="dot dot-peach"></span>
+                <span class="dot dot-lilac"></span>
+                <span class="dot dot-purple"></span>
               </div>
 
-              <!-- Tabs controlled by script.js to toggle between panel-swift and panel-preview -->
               <div class="window-tabs" role="tablist" aria-label="Showcase tabs">
-                <button type="button" class="window-tab active" role="tab" aria-selected="true" aria-controls="panel-swift" id="tab-swift">
+                <button type="button" class="window-tab active" role="tab" aria-selected="true" aria-controls="panel-studio" id="tab-studio" data-i18n="tabStudio">
+                  Studio
+                </button>
+                <button type="button" class="window-tab" role="tab" aria-selected="false" aria-controls="panel-swift" id="tab-swift">
                   Profile.swift
                 </button>
                 <button type="button" class="window-tab" role="tab" aria-selected="false" aria-controls="panel-preview" id="tab-preview">
@@ -212,8 +217,21 @@
             </div>
 
             <div class="window-body">
-              <!-- Tab 1: Syntax-highlighted Swift struct representing Bashir's profile (kept LTR even in Arabic mode) -->
-              <div class="tab-panel active" id="panel-swift" role="tabpanel" aria-labelledby="tab-swift" dir="ltr">
+              <!-- Tab 1 (default): Custom white, cream & purple creative desk illustration -->
+              <div class="tab-panel active" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
+                <div class="hero-art-stage">
+                  <img src="assets/hero-illustration.jpg" alt="Cozy flat-editorial illustration of a white MacBook, steaming coffee mug, sleeping purple-and-white cat, notebook, stylus, and lavender leaves on cream" class="hero-art-img">
+                </div>
+                <div class="window-footer-bar">
+                  <span class="mono-pill pill-lavender">Xcode</span>
+                  <span class="mono-pill">Affinity</span>
+                  <span class="mono-pill">Figma</span>
+                  <span class="mono-pill pill-cream" data-i18n="pillCoffee">Coffee</span>
+                </div>
+              </div>
+
+              <!-- Tab 2: Syntax-highlighted Swift struct representing Bashir (kept LTR in Arabic mode) -->
+              <div class="tab-panel" id="panel-swift" role="tabpanel" aria-labelledby="tab-swift" dir="ltr" hidden>
                 <pre class="code-block"><code><span class="tok-kw">import</span> <span class="tok-type">SwiftUI</span>
 
 <span class="tok-kw">struct</span> <span class="tok-type">Developer</span> {
@@ -229,13 +247,13 @@
 <span class="tok-com">// Combining technology &amp; education</span>
 <span class="tok-kw">let</span> status = <span class="tok-fn">buildMeaningfulThings</span>()</code></pre>
                 <div class="window-footer-bar">
-                  <span class="mono-pill">Swift 5.9</span>
-                  <span class="mono-pill accent-swift">SwiftUI</span>
+                  <span class="mono-pill pill-lavender">Swift 5.9</span>
+                  <span class="mono-pill">SwiftUI</span>
                   <span class="mono-pill">iOS 17+</span>
                 </div>
               </div>
 
-              <!-- Tab 2: Interactive mini PixelSky card allowing visitors to switch sky gradient moods -->
+              <!-- Tab 3: Interactive mini PixelSky card with selectable sky moods -->
               <div class="tab-panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
                 <div class="mini-sky-card" id="mini-sky-card" data-sky="sunny">
                   <div class="mini-sky-top">
@@ -264,7 +282,7 @@
     </section>
 
     <!-- ==================== ABOUT SECTION (BENTO GRID) ==================== -->
-    <!-- Displays Bashir's story across a wide lead card and three focused pillar cards -->
+    <!-- Story card paired with the cat/book/coffee/game illustration plus three pillar cards -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
@@ -273,24 +291,31 @@
         </div>
 
         <div class="bento-grid">
-          <!-- Full-width personal story card -->
+          <!-- Full-width story card with spot illustration on the side -->
           <article class="bento-card bento-story reveal">
-            <div class="card-kicker">
-              <span class="kicker-dot violet"></span>
-              <span data-i18n="storyKicker">My Story</span>
+            <div class="story-content">
+              <div class="card-kicker">
+                <span class="kicker-dot purple"></span>
+                <span data-i18n="storyKicker">My Story</span>
+              </div>
+              <p class="story-lead" data-i18n-html="storyLead">
+                Hello, I'm Bashir. I'm passionate about coding — especially with <span class="text-purple">Swift</span> — and excited to build apps for <strong>iOS, iPadOS, and macOS</strong> that feel crisp, warm, and genuinely useful.
+              </p>
+              <p class="story-body" data-i18n-html="storyBody">
+                Technology has always fascinated me, keeping me constantly learning and experimenting with new tools and ideas. Alongside programming, I also love <span class="text-swift">teaching English</span> — sharing knowledge, breaking down ideas clearly, and helping others grow. By uniting technology and education, I strive to build meaningful projects that inspire people around me.
+              </p>
             </div>
-            <p class="story-lead" data-i18n-html="storyLead">
-              Hello, I'm Bashir. I'm passionate about coding — especially with <span class="text-swift">Swift</span> — and excited to build apps for <strong>iOS, iPadOS, and macOS</strong> that feel crisp, warm, and genuinely useful.
-            </p>
-            <p class="story-body" data-i18n-html="storyBody">
-              Technology has always fascinated me, keeping me constantly learning and experimenting with new tools and ideas. Alongside programming, I also love <span class="text-sky">teaching English</span> — sharing knowledge, breaking down ideas clearly, and helping others grow. By uniting technology and education, I strive to build meaningful projects that inspire people around me.
-            </p>
+
+            <!-- Custom white-background spot illustration (blends directly into the white card) -->
+            <div class="story-art">
+              <img src="assets/about-spot.jpg" alt="Cute white cat peeking over an open book with a steaming coffee mug and lavender game controller" class="story-art-img">
+            </div>
           </article>
 
-          <!-- Pillar 1: Native Apple platform development -->
+          <!-- Pillar 1: Apple platforms -->
           <article class="bento-card bento-swift reveal" style="--delay: 80ms">
-            <div class="card-icon swift-bg" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="card-icon purple-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="4" width="18" height="12" rx="2"></rect>
                 <path d="M2 20h20"></path>
               </svg>
@@ -307,10 +332,10 @@
             </div>
           </article>
 
-          <!-- Pillar 2: Teaching English and clear communication -->
+          <!-- Pillar 2: Teaching English -->
           <article class="bento-card bento-edu reveal" style="--delay: 140ms">
-            <div class="card-icon sky-bg" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="card-icon cream-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
               </svg>
@@ -326,10 +351,10 @@
             </div>
           </article>
 
-          <!-- Pillar 3: Personal interests outside coding -->
+          <!-- Pillar 3: Beyond the screen -->
           <article class="bento-card bento-life reveal" style="--delay: 180ms">
-            <div class="card-icon violet-bg" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="card-icon lilac-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
                 <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
                 <line x1="6" y1="2" x2="6" y2="4"></line>
@@ -352,7 +377,7 @@
     </section>
 
     <!-- ==================== SELECTED WORK SECTION ==================== -->
-    <!-- Showcases PixelSky as a featured interactive project plus two secondary project cards -->
+    <!-- Featured interactive PixelSky card plus two supporting project cards -->
     <section class="section" id="work">
       <div class="container">
         <div class="section-head reveal">
@@ -361,15 +386,12 @@
           <p class="section-subtitle" data-i18n="workSubtitle">Real apps, web craft, and ongoing ideas across the Apple ecosystem.</p>
         </div>
 
-        <!-- Featured Project Card: PixelSky (data-mood is switched by the mood buttons below) -->
+        <!-- Featured Card: PixelSky -->
         <article class="project-featured reveal" id="pixelsky-card" data-mood="sunny">
-          <!-- Visual side: animated pixel-style sky backdrop, app icon squircle, and sky mood controls -->
           <div class="featured-visual">
             <div class="pixel-backdrop" aria-hidden="true">
               <div class="pixel-stars"></div>
               <div class="pixel-rain"></div>
-              <div class="pixel-sun"></div>
-              <div class="pixel-hills"></div>
             </div>
 
             <div class="featured-icon-stage">
@@ -385,10 +407,9 @@
             </div>
           </div>
 
-          <!-- Content side: description, feature highlights, tech tags, and button to open the architecture modal -->
           <div class="featured-content">
             <div class="project-meta">
-              <span class="meta-badge accent-swift" data-i18n="featuredBadge">Featured iOS App</span>
+              <span class="meta-badge" data-i18n="featuredBadge">Featured iOS App</span>
               <span class="meta-dot">•</span>
               <span class="meta-year">SwiftUI · iOS 17+</span>
             </div>
@@ -415,7 +436,7 @@
             <div class="project-actions">
               <button type="button" class="btn btn-primary" id="open-pixelsky-modal">
                 <span data-i18n="viewArchitecture">View Architecture</span>
-                <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg class="dir-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14"></path>
                   <path d="m12 5 7 7-7 7"></path>
                 </svg>
@@ -424,13 +445,12 @@
           </div>
         </article>
 
-        <!-- Secondary two-column project grid -->
+        <!-- Secondary two-column grid -->
         <div class="project-grid">
-          <!-- Card 1: This personal portfolio website -->
           <article class="project-card reveal">
             <div class="project-card-top">
-              <div class="card-badge-icon violet-bg" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <div class="card-badge-icon purple-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="12" cy="12" r="10"></circle>
                   <path d="M2 12h20"></path>
                   <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
@@ -441,7 +461,7 @@
 
             <h3 class="project-card-title" data-i18n="kbSiteTitle">KB Personal Portfolio</h3>
             <p class="project-card-desc" data-i18n="kbSiteDesc">
-              A fast, responsive bilingual (English &amp; Arabic RTL) personal website hosted on GitHub Pages — built with semantic HTML, modern CSS, dark/light themes, and my custom handwritten signature mark.
+              A fast, responsive bilingual (English &amp; Arabic RTL) personal website hosted on GitHub Pages — designed with custom white, cream &amp; purple illustrations and my handwritten signature mark.
             </p>
 
             <div class="tech-tags">
@@ -454,7 +474,7 @@
             <div class="project-card-links">
               <a href="https://github.com/qxs2txvv7w-arch/KB" target="_blank" rel="noopener noreferrer" class="text-link">
                 <span data-i18n="viewSource">Source on GitHub</span>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7"></path>
                   <path d="M7 7h10v10"></path>
                 </svg>
@@ -462,11 +482,10 @@
             </div>
           </article>
 
-          <!-- Card 2: Ongoing experiments and design studies -->
           <article class="project-card reveal" style="--delay: 100ms">
             <div class="project-card-top">
-              <div class="card-badge-icon swift-bg" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <div class="card-badge-icon cream-bg" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
                 </svg>
               </div>
@@ -488,7 +507,7 @@
             <div class="project-card-links">
               <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="text-link">
                 <span data-i18n="followGithub">Follow on GitHub</span>
-                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M7 17 17 7"></path>
                   <path d="M7 7h10v10"></path>
                 </svg>
@@ -500,7 +519,7 @@
     </section>
 
     <!-- ==================== TOOLKIT & WORKFLOW SECTION ==================== -->
-    <!-- Four-card row highlighting Bashir's daily tools followed by a linear workflow summary bar -->
+    <!-- Four illustrated tool cards plus a playful pill workflow bar -->
     <section class="section" id="toolkit">
       <div class="container">
         <div class="section-head reveal">
@@ -510,11 +529,10 @@
         </div>
 
         <div class="toolkit-grid">
-          <!-- Tool 1: Figma (prototyping) -->
           <article class="tool-card reveal">
             <div class="tool-step">01</div>
-            <div class="tool-icon figma-color" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="tool-icon purple-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 5.5A3.5 3.5 0 0 1 8.5 2H12v7H8.5A3.5 3.5 0 0 1 5 5.5z"></path>
                 <path d="M12 2h3.5a3.5 3.5 0 1 1 0 7H12V2z"></path>
                 <path d="M12 12.5a3.5 3.5 0 1 1 7 0 3.5 3.5 0 1 1-7 0z"></path>
@@ -527,11 +545,10 @@
             <p class="tool-desc" data-i18n="toolFigmaDesc">Exploring layouts, interactive flows, and UI systems before writing a single line of code.</p>
           </article>
 
-          <!-- Tool 2: Affinity (design & icons) -->
           <article class="tool-card reveal" style="--delay: 70ms">
             <div class="tool-step">02</div>
-            <div class="tool-icon affinity-color" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="tool-icon lilac-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
                 <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
                 <path d="M2 2l7.586 7.586"></path>
@@ -543,11 +560,10 @@
             <p class="tool-desc" data-i18n="toolAffinityDesc">Crafting crisp vector graphics, custom icons, typography marks, and visual assets.</p>
           </article>
 
-          <!-- Tool 3: Xcode (native development) -->
           <article class="tool-card reveal" style="--delay: 140ms">
             <div class="tool-step">03</div>
-            <div class="tool-icon xcode-color" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="tool-icon sky-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="16 18 22 12 16 6"></polyline>
                 <polyline points="8 6 2 12 8 18"></polyline>
               </svg>
@@ -557,11 +573,10 @@
             <p class="tool-desc" data-i18n="toolXcodeDesc">Bringing ideas to life natively with Swift and SwiftUI for iOS, iPadOS, and macOS.</p>
           </article>
 
-          <!-- Tool 4: Coffee & creative ritual -->
           <article class="tool-card reveal" style="--delay: 210ms">
             <div class="tool-step">04</div>
-            <div class="tool-icon coffee-color" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <div class="tool-icon cream-bg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
                 <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
                 <line x1="6" y1="2" x2="6" y2="4"></line>
@@ -575,7 +590,6 @@
           </article>
         </div>
 
-        <!-- Compact summary bar showing the step-by-step creative pipeline (arrows flip automatically in RTL) -->
         <div class="workflow-bar reveal" aria-label="Design to build workflow">
           <span class="wf-step" data-i18n="wfPrototype">Prototype</span>
           <span class="wf-sep dir-arrow" aria-hidden="true">→</span>
@@ -589,7 +603,7 @@
     </section>
 
     <!-- ==================== CONTACT SECTION ==================== -->
-    <!-- Direct email button, one-click clipboard copy button, and social profile cards -->
+    <!-- Playful cream-and-lavender contact card with email copy button and social profile cards -->
     <section class="section contact-section" id="contact">
       <div class="container">
         <div class="contact-card reveal">
@@ -599,23 +613,21 @@
             Whether you want to talk Swift, Apple apps, design, games, cats, or English teaching — my inbox is always open.
           </p>
 
-          <!-- Primary contact actions: open email client or copy email address -->
           <div class="contact-actions">
             <a href="mailto:bachirkahlaoui@icloud.com" class="btn btn-primary btn-lg">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="4" width="20" height="16" rx="2"></rect>
                 <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
               </svg>
               <span data-i18n="emailMe">Email Me</span>
             </a>
 
-            <!-- Button handled by script.js to copy data-email to the clipboard with visual confirmation -->
             <button type="button" class="btn btn-secondary btn-lg" id="copy-email-btn" data-email="bachirkahlaoui@icloud.com">
-              <svg class="copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="copy-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
               </svg>
-              <svg class="check-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg class="check-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="20 6 9 17 4 12"></polyline>
               </svg>
               <span id="copy-email-label" data-i18n="copyEmail">Copy Email</span>
@@ -624,7 +636,6 @@
 
           <p class="email-address" dir="ltr">bachirkahlaoui@icloud.com</p>
 
-          <!-- Social profile cards grid -->
           <div class="social-cards">
             <a href="https://github.com/qxs2txvv7w-arch" target="_blank" rel="noopener noreferrer" class="social-card">
               <span class="sc-icon" aria-hidden="true">
@@ -668,7 +679,7 @@
   </main>
 
   <!-- ==================== FOOTER ==================== -->
-  <!-- Signature mark, copyright notice, and smooth back-to-top link -->
+  <!-- Signature mark, copyright note, and back-to-top anchor -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-brand">
@@ -682,10 +693,9 @@
   </footer>
 
   <!-- ==================== PIXELSKY ARCHITECTURE MODAL ==================== -->
-  <!-- Hidden dialog opened by #open-pixelsky-modal showing technical highlights and folder structure -->
+  <!-- Dialog opened by #open-pixelsky-modal displaying project highlights and directory structure -->
   <div class="modal-backdrop" id="pixelsky-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
     <div class="modal-dialog">
-      <!-- Modal header with app icon, title, and close button -->
       <div class="modal-header">
         <div class="modal-title-group">
           <img src="assets/pixelsky-icon.png" alt="" class="modal-app-icon" width="44" height="44">
@@ -702,7 +712,6 @@
         </button>
       </div>
 
-      <!-- Modal body: two-column layout with key features and directory tree -->
       <div class="modal-body">
         <div class="modal-grid">
           <div class="modal-highlight">
@@ -715,7 +724,6 @@
             </ul>
           </div>
 
-          <!-- Directory tree forced LTR so ASCII tree connectors render cleanly in Arabic mode -->
           <div class="modal-tree-wrap" dir="ltr">
             <h4 data-i18n="modalStructure">Project Structure</h4>
             <pre class="tree-block"><code>PixelSky/
@@ -745,7 +753,7 @@
     </div>
   </div>
 
-  <!-- Main JavaScript file handling theme/language toggles, tabs, modal, copy email, and scroll animations -->
+  <!-- Portfolio interactions, bilingual EN/AR switching, and theme persistence -->
   <script src="script.js"></script>
 </body>
 </html>
