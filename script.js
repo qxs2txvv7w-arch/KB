@@ -21,7 +21,6 @@
       heroCtaWork: 'Explore Work',
       heroCtaContact: 'Get in Touch',
       tabStudio: 'Studio',
-      heroPreviewSub: '16-bit Bayer-dithered SwiftUI Weather',
       aboutEyebrow: 'ABOUT',
       aboutTitle: 'Where code meets clarity and curiosity.',
       storyKicker: 'My Story',
@@ -42,16 +41,6 @@
       workEyebrow: 'SELECTED WORK',
       workTitle: 'Projects & experiments.',
       workSubtitle: 'Real apps, web craft, and ongoing ideas across the Apple ecosystem.',
-      moodSunny: 'Sunny',
-      moodGolden: 'Golden',
-      moodNight: 'Night',
-      moodRain: 'Rain',
-      featuredBadge: 'Featured iOS App',
-      pixelSkySummary: 'A cozy, zero-dependency native SwiftUI weather app featuring hand-crafted 16×16 animated pixel sprites, 4×4 Bayer ordered-dither dynamic skies, an integer-scaled 5×7 bitmap pixel font, and retro stepped-corner forecast cards.',
-      psFeat1: 'Live forecasts & city search via Open-Meteo API with offline caching',
-      psFeat2: '24-hour temperature sparkline, 7-day range bars & sun-arc horizon',
-      psFeat3: 'Built-in Sky Demo Switcher, °C/°F toggle & optional CRT scanlines',
-      viewArchitecture: 'View Architecture',
       statusLive: 'Live',
       statusExploring: 'In the Lab',
       kbSiteTitle: 'KB Personal Portfolio',
@@ -84,13 +73,6 @@
       copiedEmail: 'Email Copied!',
       footerNote: '© 2026 Kahlaoui Bashir. Built with care & coffee.',
       backToTop: 'Back to top ↑',
-      modalSubtitle: 'Native SwiftUI 16-Bit Weather App · Zero Dependencies',
-      modalHighlights: 'Key Highlights',
-      modalStructure: 'Project Structure',
-      modH1: 'Dynamic 16-bit animated skies: Dawn, Clear Day, Golden Hour, Starry Night, Overcast, Misty Fog, Drizzle, Rain, Thunderstorm & Snowfall.',
-      modH2: 'Custom 5×7 integer-scaled bitmap pixel font and 16×16 weather sprites drawn directly on SwiftUI Canvas.',
-      modH3: 'Open-Meteo live weather & geocoding actor, CoreLocation GPS support, and offline UserDefaults caching.',
-      modH4: 'Requires Xcode 15+ and iOS 17+ — no CocoaPods, SPM packages, or API keys needed.',
     },
     ar: {
       pageTitle: 'كحلاوي بشير — مطوّر تطبيقات Apple ومعلم لغة إنجليزية',
@@ -106,7 +88,6 @@
       heroCtaWork: 'استعرض أعمالي',
       heroCtaContact: 'تواصل معي',
       tabStudio: 'الاستوديو',
-      heroPreviewSub: 'تطبيق طقس بكسلي 16-بت مبني بـ SwiftUI',
       aboutEyebrow: 'نبذة عني',
       aboutTitle: 'حيث يلتقي الكود بالوضوح والفضول.',
       storyKicker: 'قصتي',
@@ -127,16 +108,6 @@
       workEyebrow: 'أعمال مختارة',
       workTitle: 'مشاريع وتجارب.',
       workSubtitle: 'تطبيقات حقيقية، وأعمال ويب، وتجارب مستمرة ضمن منظومة Apple.',
-      moodSunny: 'مشمس',
-      moodGolden: 'ذهبي',
-      moodNight: 'ليل',
-      moodRain: 'مطر',
-      featuredBadge: 'تطبيق iOS مميّز',
-      pixelSkySummary: 'تطبيق طقس دافئ وأصلي بـ SwiftUI بدون أي مكتبات خارجية، يضم رسومات بكسل متحركة 16×16، وسموات ديناميكية بتقنية Bayer dither، وخط بكسل رقمي 5×7، وبطاقات توقعات بلمسة ريترو.',
-      psFeat1: 'توقعات حيّة وبحث عن المدن عبر Open-Meteo مع حفظ محلي للعمل دون إنترنت',
-      psFeat2: 'مخطط 24 ساعة، وتوقعات 7 أيام، وقوس شروق وغروب الشمس البكسلي',
-      psFeat3: 'مبدّل مدمج لتجربة السموات، وتبديل °C/°F، وخيار خطوط CRT اختيارية',
-      viewArchitecture: 'عرض البنية التقنية',
       statusLive: 'مباشر',
       statusExploring: 'في المختبر',
       kbSiteTitle: 'موقع كحلاوي بشير الشخصي',
@@ -169,13 +140,6 @@
       copiedEmail: 'تم النسخ!',
       footerNote: '© 2026 كحلاوي بشير. صُنع بعناية وفنجان قهوة.',
       backToTop: 'العودة للأعلى ↑',
-      modalSubtitle: 'تطبيق طقس بكسلي 16-بت بـ SwiftUI · بدون مكتبات خارجية',
-      modalHighlights: 'أبرز المميّزات',
-      modalStructure: 'هيكلة المشروع',
-      modH1: 'سموات بكسل متحركة ديناميكياً: الفجر، يوم صافٍ، الساعة الذهبية، ليل مرصّع بالنجوم، غائم، ضباب، رذاذ، مطر، عاصفة، وثلوج.',
-      modH2: 'خط بكسل 5×7 ورسومات طقس 16×16 مرسومة مباشرة عبر SwiftUI Canvas.',
-      modH3: 'خدمة Open-Meteo لجلب الطقس والمدن مع دعم CoreLocation GPS والتخزين المحلي.',
-      modH4: 'يتطلب Xcode 15+ و iOS 17+ — بدون أي مكتبات خارجية أو مفاتيح API.',
     },
   };
 
@@ -273,7 +237,7 @@
   }
 
   /* ---------- 5. HERO STUDIO WINDOW TABS ---------- */
-  /* Switches between Studio illustration, Profile.swift code, and mini PixelSky preview */
+  /* Switches between the Studio illustration and Profile.swift code snippet */
   const tabs = document.querySelectorAll('.window-tab');
   const panels = document.querySelectorAll('.tab-panel');
   tabs.forEach((tab) => {
@@ -292,63 +256,7 @@
     });
   });
 
-  /* ---------- 6. HERO MINI PIXELSKY MOOD SWITCHER ---------- */
-  const miniCard = document.getElementById('mini-sky-card');
-  const miniLabel = document.getElementById('mini-sky-label');
-  document.querySelectorAll('.sky-chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.sky-chip').forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
-      if (miniCard) miniCard.setAttribute('data-sky', chip.dataset.skyTarget || 'sunny');
-      if (miniLabel) miniLabel.textContent = chip.dataset.label || 'SUNNY DAY';
-    });
-  });
-
-  /* ---------- 7. FEATURED PIXELSKY MOOD SWITCHER ---------- */
-  const featuredCard = document.getElementById('pixelsky-card');
-  const featuredLabel = document.getElementById('featured-mood-label');
-  document.querySelectorAll('.mood-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (featuredCard) featuredCard.setAttribute('data-mood', btn.dataset.moodTarget || 'sunny');
-      if (featuredLabel) featuredLabel.textContent = btn.dataset.moodText || 'SUNNY DAY';
-    });
-  });
-
-  /* ---------- 8. PIXELSKY ARCHITECTURE MODAL ---------- */
-  const modal = document.getElementById('pixelsky-modal');
-  const openModalBtn = document.getElementById('open-pixelsky-modal');
-  const closeModalBtn = document.getElementById('close-pixelsky-modal');
-  let lastFocused = null;
-
-  function openModal() {
-    if (!modal) return;
-    lastFocused = document.activeElement;
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    if (closeModalBtn) closeModalBtn.focus();
-  }
-
-  function closeModal() {
-    if (!modal) return;
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
-  }
-
-  if (openModalBtn) openModalBtn.addEventListener('click', openModal);
-  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-  if (modal) {
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeModal();
-  });
-
-  /* ---------- 9. COPY EMAIL TO CLIPBOARD ---------- */
+  /* ---------- 6. COPY EMAIL TO CLIPBOARD ---------- */
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
   let copyTimer = null;
@@ -378,7 +286,7 @@
     });
   }
 
-  /* ---------- 10. SCROLL REVEAL ANIMATIONS ---------- */
+  /* ---------- 7. SCROLL REVEAL ANIMATIONS ---------- */
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
@@ -397,7 +305,7 @@
     revealEls.forEach((el) => el.classList.add('in-view'));
   }
 
-  /* ---------- 11. ACTIVE NAV LINK SCROLL-SPY ---------- */
+  /* ---------- 8. ACTIVE NAV LINK SCROLL-SPY ---------- */
   const sections = document.querySelectorAll('main section[id]');
   const navLinks = document.querySelectorAll('.nav-link');
   if ('IntersectionObserver' in window && sections.length && navLinks.length) {
